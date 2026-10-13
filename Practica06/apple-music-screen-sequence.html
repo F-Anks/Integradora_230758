@@ -501,9 +501,9 @@ html[data-theme="light"] .sim-phone {
   transition: transform .2s ease, border-color .2s, box-shadow .2s;
 }
 .phone-node:hover {
-  transform: translateY(-4px) scale(1.01);
+  transform: translateY(-2px);
   border-color: var(--node);
-  box-shadow: 0 20px 48px rgba(0,0,0,0.5), 0 0 24px color-mix(in srgb, var(--node), transparent 65%);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.4), 0 0 16px color-mix(in srgb, var(--node), transparent 75%);
 }
 .phone-node::after {
   content: "ABRIR ↗";
@@ -1576,7 +1576,8 @@ autoPlayBtn.addEventListener('click', () => {
       body.style.setProperty('background-position', `calc(50% + ${moveX}px) calc(50% + ${moveY}px)`);
     });
 
-    const targets = document.querySelectorAll('.academic-card, .phone-node');
+    // Solo las tarjetas académicas inferiores reaccionan sutilmente al mouse; los sketches de pantallas se mantienen estables
+    const targets = document.querySelectorAll('.academic-card');
     targets.forEach(el => {
       const rect = el.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
@@ -1596,7 +1597,7 @@ autoPlayBtn.addEventListener('click', () => {
   });
 })();
 
-// 2. Slime / Jelly Scroll Atenuado (deformación reducida en más del 40%, suave rebote elástico)
+// 2. Slime / Jelly Scroll (Aumentado 10% en dinamismo elástico al scroll)
 (function initSubtleSlime() {
   let lastY = window.scrollY;
   let vel = 0;
@@ -1615,20 +1616,20 @@ autoPlayBtn.addEventListener('click', () => {
     const logo = document.getElementById('absolute-corner-apple');
     const blocks = document.querySelectorAll('.phase-block, .academic-section');
     
-    const maxV = 45; // Limitado a 45 en lugar de 80
+    const maxV = 50; // Aumentado 10%
     const v = Math.max(-maxV, Math.min(maxV, vel));
     
-    // Fórmulas atenuadas en un 40%
-    const stretch = 1 + Math.abs(v) * 0.0016;
-    const squash = 1 - Math.abs(v) * 0.0008;
-    const skew = v * -0.05;
+    // Fórmulas incrementadas en 10%
+    const stretch = 1 + Math.abs(v) * 0.00176;
+    const squash = 1 - Math.abs(v) * 0.00088;
+    const skew = v * -0.055;
 
     if (logo) {
       logo.style.setProperty('transform', `perspective(500px) scale3d(${squash}, ${stretch}, 1) skewY(${skew}deg)`);
     }
 
     blocks.forEach(el => {
-      el.style.setProperty('transform', `perspective(1200px) rotateX(${v * -0.03}deg) scale3d(${squash}, ${stretch}, 1) skewY(${skew * 0.1}deg)`);
+      el.style.setProperty('transform', `perspective(1200px) rotateX(${v * -0.033}deg) scale3d(${squash}, ${stretch}, 1) skewY(${skew * 0.11}deg)`);
     });
 
     vel *= 0.88;
