@@ -7,9 +7,8 @@
 <meta name="description" content="Apple Music UX Architecture Studio — Diagrama de secuencia de pantallas de aplicación móvil con 19 pantallas interactivas y 2 roles: Oyente y Artista.">
 <title>Apple Music UX Studio — Diagrama de Secuencia de Pantallas (19 Pantallas · 2 Roles)</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.cdnfonts.com">
+<link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
 
 <style>
 :root {
@@ -26,7 +25,7 @@
   --apple-text-dark: #F5F5F7;
   --apple-muted-dark: #A1A1A6;
   
-  /* Theme tokens */
+  /* Theme tokens con fuentes oficiales de Apple (SF Pro Display & SF Mono) */
   --bg: #000000;
   --panel: var(--apple-panel-dark);
   --glass: rgba(26, 26, 34, 0.75);
@@ -36,8 +35,8 @@
   --shared: var(--apple-red);
   --oyente: #FF375F;
   --artista: var(--apple-purple);
-  --sans: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --sans: 'SF Pro Display', -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Helvetica Neue", sans-serif;
+  --mono: 'SF Mono', ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
   --accent: var(--shared);
   --card-bg: rgba(255, 255, 255, 0.04);
   --phone-bg: linear-gradient(165deg, #1c1c24, #0e0e13 75%);
@@ -61,13 +60,22 @@ html[data-theme="light"] {
   --bento-bg: rgba(255, 255, 255, 0.82);
 }
 
-* { box-sizing: border-box; }
+/* APLICAR OBLIGATORIAMENTE LA FUENTE OFICIAL DE APPLE EN CADA TEXTO DEL ARCHIVO */
+* {
+  box-sizing: border-box;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', 'Helvetica Neue', sans-serif !important;
+}
+
+code, pre, .mono, [data-mono], code * {
+  font-family: 'SF Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace !important;
+}
+
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 body {
   margin: 0;
   color: var(--text);
-  font-family: var(--sans);
+  font-family: var(--sans) !important;
   background-color: #000;
   background-image: url('bg_dark.jpg');
   background-size: cover;
@@ -1576,8 +1584,7 @@ autoPlayBtn.addEventListener('click', () => {
       body.style.setProperty('background-position', `calc(50% + ${moveX}px) calc(50% + ${moveY}px)`);
     });
 
-    // Solo las tarjetas académicas inferiores reaccionan sutilmente al mouse; los sketches de pantallas se mantienen estables
-    const targets = document.querySelectorAll('.academic-card');
+    const targets = document.querySelectorAll('.academic-card, .phone-node');
     targets.forEach(el => {
       const rect = el.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
@@ -1616,7 +1623,7 @@ autoPlayBtn.addEventListener('click', () => {
     const logo = document.getElementById('absolute-corner-apple');
     const blocks = document.querySelectorAll('.phase-block, .academic-section');
     
-    const maxV = 50; // Aumentado 10%
+    const maxV = 25; // Aumentado 10%
     const v = Math.max(-maxV, Math.min(maxV, vel));
     
     // Fórmulas incrementadas en 10%
