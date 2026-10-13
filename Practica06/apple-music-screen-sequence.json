@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "diagram_type": "screen_sequence_architecture",
+  "meta": {
+    "title": "Diagrama de Secuencia de Pantallas — Apple Music",
+    "subtitle": "Flujo interactivo de experiencia de usuario móvil con 19 pantallas y 2 roles (Oyente y Artista) para Apple Music.",
+    "academic_info": {
+      "subject": "Integradora",
+      "practice": "Práctica 06",
+      "program": "Ingeniería en Desarrollo y Gestión de Software",
+      "teacher": "M.T.I Marco A. Ramirez Hernández",
+      "student": "Francisco García García",
+      "student_id": "230758",
+      "period": "Septiembre - Diciembre 2026"
+    },
+    "platform": "Apple Music (iOS & Apple Music for Artists)",
+    "screen_count": 19,
+    "roles": [
+      {
+        "id": "listener",
+        "name": "Usuario / Oyente",
+        "scope": "Consumo musical, reproducción Hi-Res Lossless, Spatial Audio con Dolby Atmos, creación de playlists, letras dinámicas y Apple Music Sing."
+      },
+      {
+        "id": "artist",
+        "name": "Artista / Creador Musical",
+        "scope": "Administración de perfil en Apple Music for Artists, analítica en tiempo real de reproducciones y Shazams, monitoreo geográfico por ciudades e inclusión en playlists editoriales."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "shared",
+      "title": "Pantallas Compartidas",
+      "description": "Flujo base transversal de autenticación, suscripción, descubrimiento y acceso central.",
+      "screens": [
+        "splash",
+        "login",
+        "subscription",
+        "prefs",
+        "home",
+        "search",
+        "results",
+        "profile",
+        "library",
+        "player"
+      ]
+    },
+    {
+      "id": "listener",
+      "title": "Flujo de Usuario / Oyente",
+      "description": "Experiencia especializada en curaduría, interacción inmersiva y karaoke inteligente.",
+      "screens": [
+        "playlist",
+        "create",
+        "lyrics",
+        "queue",
+        "audiosettings"
+      ]
+    },
+    {
+      "id": "artist",
+      "title": "Flujo de Artista / Creador Musical",
+      "description": "Módulo de gestión profesional para creadores a través de Apple Music for Artists.",
+      "screens": [
+        "artistprofile",
+        "dashboard",
+        "analytics",
+        "content"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "splash",
+      "number": "01",
+      "name": "Splash / Inicio de App",
+      "role": "shared",
+      "components": ["Dynamic Island", "Apple Music Logo", "Progress Indicator", "Session Validator"],
+      "action": "Inicializar entorno iOS y validar Apple ID",
+      "from": "Springboard de iOS",
+      "to": "login"
+    },
+    {
+      "id": "login",
+      "number": "02",
+      "name": "Acceso con Apple ID",
+      "role": "shared",
+      "components": ["Face ID Prompt", "Apple Account Input", "Two-Factor Auth", "Biometric Sensor"],
+      "action": "Autenticación biométrica Face ID / Touch ID",
+      "from": "splash",
+      "to": "subscription"
+    },
+    {
+      "id": "subscription",
+      "number": "03",
+      "name": "Planes de Suscripción",
+      "role": "shared",
+      "components": ["Tier Cards (Individual, Family, Student)", "Lossless & Atmos Badges", "In-App Purchase Confirmation"],
+      "action": "Seleccionar plan y activar suscripción sin anuncios",
+      "from": "login",
+      "to": "prefs"
+    },
+    {
+      "id": "prefs",
+      "number": "04",
+      "name": "Preferencias & Géneros",
+      "role": "shared",
+      "components": ["Interactive Genre Bubbles", "Artist Selector", "Human Curation Weighting"],
+      "action": "Calibrar gustos musicales para recomendaciones",
+      "from": "subscription",
+      "to": "home"
+    },
+    {
+      "id": "home",
+      "number": "05",
+      "name": "Home — Escuchar Ahora",
+      "role": "shared",
+      "components": ["Top Picks Carousel", "Apple Music 1 Live Radio", "Mini Player Bar", "iOS Bottom Tab Bar"],
+      "action": "Explorar catálogo curado y nuevos lanzamientos",
+      "from": "prefs",
+      "to": "search"
+    },
+    {
+      "id": "search",
+      "number": "06",
+      "name": "Buscador & Categorías",
+      "role": "shared",
+      "components": ["Universal Search Input", "Lyrics Search Toggle", "Mood & Genre Cards", "Top 100 Charts"],
+      "action": "Buscar por letra, título, artista o dictado de Siri",
+      "from": "home",
+      "to": "results"
+    },
+    {
+      "id": "results",
+      "number": "07",
+      "name": "Resultados de Búsqueda",
+      "role": "shared",
+      "components": ["Top Song Row", "Verified Artist Card", "Spatial Audio Albums List", "Curated Playlists"],
+      "action": "Seleccionar pista o acceder al detalle de álbum",
+      "from": "search",
+      "to": "player"
+    },
+    {
+      "id": "profile",
+      "number": "08",
+      "name": "Cuenta Apple & Perfil",
+      "role": "shared",
+      "components": ["User Avatar", "iCloud Sync Status", "Social Friends Activity", "Apple Music for Artists Entry CTA"],
+      "action": "Gestionar cuenta o bifurcar hacia el perfil de artista",
+      "from": "home",
+      "to": "artistprofile"
+    },
+    {
+      "id": "library",
+      "number": "09",
+      "name": "Biblioteca Central",
+      "role": "shared",
+      "components": ["Filter Chips (Playlists, Albums, Downloads)", "Offline Lossless Storage Status", "Recently Added Grid"],
+      "action": "Administrar música guardada y descargada",
+      "from": "home",
+      "to": "playlist"
+    },
+    {
+      "id": "player",
+      "number": "10",
+      "name": "Now Playing (Reproductor)",
+      "role": "shared",
+      "components": ["Full-screen Animated Album Art", "Dolby Atmos / Lossless Badges", "Scrubber", "AirPlay 2", "Lyrics/Sing Toggle"],
+      "action": "Controlar reproducción Hi-Fi y abrir karaoke",
+      "from": "results",
+      "to": "lyrics"
+    },
+    {
+      "id": "playlist",
+      "number": "11",
+      "name": "Detalle de Álbum / Playlist",
+      "role": "listener",
+      "components": ["Dynamic Header Art", "Apple Digital Master Badge", "Play / Shuffle Buttons", "Tracklist with Duration"],
+      "action": "Reproducir álbum completo o añadir a iCloud Library",
+      "from": "library",
+      "to": "create"
+    },
+    {
+      "id": "create",
+      "number": "12",
+      "name": "Crear Nueva Playlist",
+      "role": "listener",
+      "components": ["Custom Cover Art Picker", "Title & Description Inputs", "Public Profile Toggle", "Smart Track Suggestions"],
+      "action": "Crear y sincronizar nueva lista personalizada",
+      "from": "playlist",
+      "to": "library"
+    },
+    {
+      "id": "lyrics",
+      "number": "13",
+      "name": "Letras & Apple Music Sing",
+      "role": "listener",
+      "components": ["Syllable-Synchronized Lyrics Flow", "Interactive Vocal Fader (Sing Slider)", "Beat Accent Effects"],
+      "action": "Atenuar voz del cantante original y cantar en tiempo real",
+      "from": "player",
+      "to": "queue"
+    },
+    {
+      "id": "queue",
+      "number": "14",
+      "name": "Cola Up Next & Autoplay",
+      "role": "listener",
+      "components": ["Up Next Reorder List (Drag & Drop)", "History View", "Infinite Autoplay Switch"],
+      "action": "Reorganizar orden de reproducción y mantener música continua",
+      "from": "lyrics",
+      "to": "player"
+    },
+    {
+      "id": "audiosettings",
+      "number": "15",
+      "name": "Ajustes de Audio Lossless",
+      "role": "listener",
+      "components": ["ALAC 24-bit/192 kHz Selector", "Dolby Atmos Toggle", "Cellular Streaming Quality Settings"],
+      "action": "Calibrar códec de audio para audiófilos con hardware externo",
+      "from": "profile",
+      "to": "player"
+    },
+    {
+      "id": "artistprofile",
+      "number": "16",
+      "name": "Perfil Público de Artista",
+      "role": "artist",
+      "components": ["4K Artist Panoramic Banner", "Apple Verified Artist Badge", "Monthly Listeners Counter", "Portal Management CTA"],
+      "action": "Verificar presencia pública y acceder a métricas de creador",
+      "from": "profile",
+      "to": "dashboard"
+    },
+    {
+      "id": "dashboard",
+      "number": "17",
+      "name": "Panel Apple Music for Artists",
+      "role": "artist",
+      "components": ["Total Plays Counter (14.2M)", "Daily Active Listeners", "Shazam Tags Velocity", "Milestones Achievements"],
+      "action": "Monitorear impacto comercial global del artista",
+      "from": "artistprofile",
+      "to": "analytics"
+    },
+    {
+      "id": "analytics",
+      "number": "18",
+      "name": "Lugares & Playlists Editoriales",
+      "role": "artist",
+      "components": ["Interactive World Heatmap", "Top Cities Streams", "Apple Editorial Playlists Placements"],
+      "action": "Analizar audiencia geográfica y curaduría editorial",
+      "from": "dashboard",
+      "to": "content"
+    },
+    {
+      "id": "content",
+      "number": "19",
+      "name": "Catálogo & Lanzamientos",
+      "role": "artist",
+      "components": ["Releases Discography Grid", "Pre-Release Countdown Scheduler", "Apple Digital Masters Certification Status"],
+      "action": "Auditar entrega de másters y programar nuevos lanzamientos",
+      "from": "analytics",
+      "to": "dashboard"
+    }
+  ]
+}

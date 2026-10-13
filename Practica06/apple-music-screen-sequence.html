@@ -1,0 +1,2634 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0d11">
+<meta name="description" content="Diagrama de secuencia de pantallas de aplicación móvil para Apple Music con 2 roles: Oyente y Artista. 19 pantallas interactivas con sketches y arquitectura de experiencia de usuario.">
+<title>Apple Music UX Flow — Diagrama de Secuencia de Pantallas (19 Pantallas · 2 Roles)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  color-scheme: dark;
+  --apple-red: #FA2D48;
+  --apple-pink: #FC5C7D;
+  --apple-neon: #FC3C44;
+  --apple-purple: #AF52DE;
+  --apple-violet: #BF5AF2;
+  --apple-gold: #FFD60A;
+  --apple-cyan: #5AC8FA;
+  --apple-bg-dark: #000000;
+  --apple-panel-dark: rgba(22, 22, 28, 0.72);
+  --apple-glass-border: rgba(255, 255, 255, 0.12);
+  --apple-text-dark: #F5F5F7;
+  --apple-muted-dark: #A1A1A6;
+  
+  /* Theme mapping (Default Dark) */
+  --bg: #000000;
+  --panel: var(--apple-panel-dark);
+  --glass: rgba(26, 26, 34, 0.75);
+  --line: var(--apple-glass-border);
+  --text: var(--apple-text-dark);
+  --muted: var(--apple-muted-dark);
+  --shared: var(--apple-red);
+  --oyente: #FF375F;
+  --artista: var(--apple-purple);
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --hand: 'Inter', -apple-system, system-ui, sans-serif;
+  --accent: var(--shared);
+  --glow: 0 0 35px rgba(250, 45, 72, 0.35);
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --phone-bg: linear-gradient(165deg, #1c1c24, #0e0e13 75%);
+  --phone-inner: linear-gradient(180deg, #13131a, #0a0a0f);
+  --phone-border: rgba(255, 255, 255, 0.18);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F5F5F7;
+  --panel: rgba(255, 255, 255, 0.85);
+  --glass: rgba(255, 255, 255, 0.82);
+  --line: rgba(0, 0, 0, 0.1);
+  --text: #1D1D1F;
+  --muted: #6E6E73;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --phone-bg: linear-gradient(165deg, #FFFFFF, #F0F0F5 75%);
+  --phone-inner: linear-gradient(180deg, #FFFFFF, #F8F8FC);
+  --phone-border: rgba(0, 0, 0, 0.12);
+  --glow: 0 0 30px rgba(250, 45, 72, 0.18);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--sans);
+  background-color: #000;
+  background-image: url('bg_dark.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-image 0.4s ease, color 0.3s ease;
+}
+
+html[data-theme="light"] body {
+  background-color: #FFF;
+  background-image: url('bg_light.jpg');
+}
+
+/* Subtle dark gradient overlay for optimal readability */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle at 15% 15%, rgba(250, 45, 72, 0.14), transparent 45%),
+              radial-gradient(circle at 85% 30%, rgba(175, 82, 222, 0.14), transparent 50%),
+              radial-gradient(circle at 50% 85%, rgba(252, 60, 68, 0.12), transparent 45%);
+}
+
+html[data-theme="light"] body::before {
+  background: radial-gradient(circle at 15% 15%, rgba(250, 45, 72, 0.08), transparent 45%),
+              radial-gradient(circle at 85% 30%, rgba(175, 82, 222, 0.07), transparent 50%);
+}
+
+button { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* Fixed Corner Apple Logo with adaptive fill and 3D bounce */
+#absolute-corner-apple {
+  position: absolute !important;
+  top: 16px !important;
+  left: 20px !important;
+  width: 42px !important;
+  height: 42px !important;
+  z-index: 100 !important;
+  fill: #FFFFFF !important;
+  filter: drop-shadow(0px 2px 8px rgba(0,0,0,0.45));
+  transition: fill 0.35s ease, transform 0.1s ease-out;
+  cursor: pointer;
+}
+html[data-theme="light"] #absolute-corner-apple {
+  fill: #1D1D1F !important;
+  filter: drop-shadow(0px 2px 8px rgba(255,255,255,0.45));
+}
+
+.shell {
+  width: min(1680px, 100%);
+  margin: auto;
+  padding: 0 clamp(18px, 4vw, 68px);
+  position: relative;
+  z-index: 1;
+}
+
+/* Navigation Top Bar */
+.topbar {
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 4vw, 64px);
+  padding-left: clamp(70px, 6vw, 110px);
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--apple-red);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.brand-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #FA2D48, #FC5C7D);
+  box-shadow: 0 4px 14px rgba(250, 45, 72, 0.4);
+  color: #fff;
+  font-size: 15px;
+}
+
+.topnav { display: flex; gap: 6px; }
+.topnav button, .toolbtn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 99px;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.topnav button:hover, .topnav button.active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--line);
+}
+html[data-theme="light"] .topnav button:hover,
+html[data-theme="light"] .topnav button.active {
+  background: rgba(0, 0, 0, 0.06);
+}
+.topnav button.active {
+  box-shadow: inset 0 -2px var(--apple-red);
+  font-weight: 700;
+  color: var(--apple-red);
+}
+
+.top-tools { display: flex; gap: 8px; align-items: center; }
+.toolbtn {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font: 10px var(--mono);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+html[data-theme="light"] .toolbtn {
+  background: rgba(0, 0, 0, 0.04);
+}
+.toolbtn:hover, .toolbtn[aria-pressed=true] {
+  border-color: var(--apple-red);
+  color: var(--apple-red);
+  box-shadow: 0 0 18px rgba(250, 45, 72, 0.25);
+}
+.toolbtn.theme-btn {
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.toolbtn.present {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FA2D48, #FF375F);
+  border-color: var(--apple-red);
+  font-weight: 700;
+  box-shadow: 0 4px 18px rgba(250, 45, 72, 0.4);
+}
+.toolbtn.present:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(250, 45, 72, 0.55);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  padding: 85px 0 60px;
+  min-height: 480px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+  gap: 40px;
+  align-items: center;
+  animation: hero-in .8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-copy { max-width: 780px; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--apple-red);
+  font: 11px var(--mono);
+  letter-spacing: .18em;
+  font-weight: 700;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--apple-red);
+  box-shadow: 0 0 10px var(--apple-red);
+}
+
+h1 {
+  font-size: clamp(42px, 6vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  margin: 18px 0 15px;
+  font-weight: 800;
+}
+.title-gradient {
+  background: linear-gradient(110deg, #FFFFFF 10%, #FC5C7D 50%, #FA2D48 85%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: 0 0 60px rgba(250, 45, 72, 0.22);
+}
+html[data-theme="light"] .title-gradient {
+  background: linear-gradient(110deg, #1D1D1F 10%, #FA2D48 65%, #FF375F 95%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  letter-spacing: .02em;
+  font-weight: 500;
+}
+.hero-desc {
+  max-width: 660px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 18px 0 25px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  padding: 8px 12px;
+  color: var(--text);
+  font: 10px var(--mono);
+  letter-spacing: .05em;
+}
+.chip b { color: var(--apple-red); font-weight: 700; }
+
+.hero-visual {
+  position: relative;
+  min-height: 310px;
+  display: grid;
+  place-items: center;
+}
+.orbit {
+  width: min(350px, 80vw);
+  aspect-ratio: 1;
+  border: 1px solid rgba(250, 45, 72, 0.2);
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 70px rgba(250, 45, 72, 0.05), 0 0 85px rgba(250, 45, 72, 0.08);
+}
+.orbit::before, .orbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(250, 45, 72, 0.12);
+  border-radius: 50%;
+  inset: 14%;
+}
+.orbit::after {
+  inset: 28%;
+  border-color: rgba(175, 82, 222, 0.2);
+}
+.core {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #2a0b14, #120509 70%);
+  border: 1px solid rgba(250, 45, 72, 0.45);
+  box-shadow: 0 0 50px rgba(250, 45, 72, 0.35), inset 0 0 25px rgba(250, 45, 72, 0.25);
+  color: #fff;
+  font-size: 32px;
+  animation: breathe 4.5s ease-in-out infinite;
+}
+html[data-theme="light"] .core {
+  background: radial-gradient(circle at 35% 30%, #FFF0F2, #FFDDE2 70%);
+  color: var(--apple-red);
+}
+
+.orbital {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: var(--panel);
+  border: 1px solid rgba(250, 45, 72, 0.35);
+  color: var(--text);
+  font: 10px var(--mono);
+  box-shadow: 0 0 18px rgba(250, 45, 72, 0.2);
+  backdrop-filter: blur(10px);
+}
+.orbital.one { top: 8%; left: 50%; transform: translateX(-50%); }
+.orbital.two { right: 7%; top: 50%; transform: translateY(-50%); border-color: rgba(175, 82, 222, 0.5); color: var(--artista); }
+.orbital.three { bottom: 8%; left: 50%; transform: translateX(-50%); border-color: rgba(255, 55, 95, 0.5); color: var(--oyente); }
+.orbital.four { left: 7%; top: 50%; transform: translateY(-50%); }
+
+.orbit-line {
+  position: absolute;
+  inset: 20%;
+  border: 1px dashed rgba(250, 45, 72, 0.25);
+  border-radius: 50%;
+  transform: rotate(-25deg) scaleX(1.45);
+}
+.live-indicator {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font: 10px var(--mono);
+  letter-spacing: .1em;
+}
+.live-indicator i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--apple-red);
+  box-shadow: 0 0 12px var(--apple-red);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+/* Sections & Tracks */
+.section {
+  padding: 30px 0 60px;
+  scroll-margin-top: 84px;
+}
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+.sec-kicker {
+  color: var(--muted);
+  font: 10px var(--mono);
+  letter-spacing: .15em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.section h2 {
+  font-size: clamp(24px, 3.2vw, 38px);
+  letter-spacing: -.04em;
+  margin: 0;
+  font-weight: 700;
+}
+.section h2 em {
+  font-style: normal;
+  color: var(--section-accent, var(--apple-red));
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+.count {
+  color: var(--muted);
+  font: 10px var(--mono);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--card-bg);
+  white-space: nowrap;
+}
+
+/* Horizontal Track Shell */
+.track-shell {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  backdrop-filter: blur(30px) saturate(170%);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.35);
+  overflow: hidden;
+  transition: background 0.3s, border-color 0.3s;
+}
+.track-shell::after {
+  content: "SCROLL HORIZONTAL PARA EXPLORAR →";
+  position: absolute;
+  right: 20px;
+  top: 14px;
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(250, 45, 72, 0.4) transparent;
+  padding: 55px 32px 34px;
+  min-height: 485px;
+  position: relative;
+}
+.track::before {
+  content: "";
+  height: 2px;
+  position: absolute;
+  top: 48%;
+  left: 40px;
+  right: 40px;
+  background: linear-gradient(90deg, transparent, rgba(250, 45, 72, 0.25), var(--section-accent), rgba(250, 45, 72, 0.25), transparent);
+  opacity: .35;
+}
+
+/* Phone Node & Sketches */
+.node-slot {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 1;
+}
+.phone-node {
+  --node: var(--section-accent, var(--apple-red));
+  position: relative;
+  width: 216px;
+  height: 356px;
+  padding: 10px;
+  border-radius: 30px;
+  border: 1px solid color-mix(in srgb, var(--node), transparent 60%);
+  background: var(--phone-bg);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45), inset 0 1px rgba(255,255,255,0.15), 0 0 25px color-mix(in srgb, var(--node), transparent 90%);
+  cursor: pointer;
+  text-align: left;
+  transition: transform .25s ease, border-color .25s, box-shadow .25s;
+  opacity: 0;
+  transform: translateY(20px) scale(.98);
+  isolation: isolate;
+}
+.phone-node.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: node-in .6s cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+.phone-node:hover, .phone-node:focus-visible {
+  z-index: 5;
+  transform: translateY(-8px) scale(1.025);
+  border-color: var(--node);
+  box-shadow: 0 28px 65px rgba(0,0,0,0.6), 0 0 35px color-mix(in srgb, var(--node), transparent 60%), inset 0 1px rgba(255,255,255,0.25);
+  outline: none;
+}
+.phone-node::after {
+  content: "DETALLE ↗";
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  color: var(--node);
+  font: 8px var(--mono);
+  letter-spacing: .1em;
+  opacity: 0;
+  transition: opacity .2s;
+  font-weight: 700;
+}
+.phone-node:hover::after, .phone-node:focus-visible::after { opacity: 1; }
+
+.phone-frame {
+  height: 100%;
+  border: 1px solid var(--phone-border);
+  border-radius: 22px;
+  background: var(--phone-inner);
+  padding: 10px 10px 8px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Apple Dynamic Island */
+.dynamic-island {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 12px;
+  width: 48px;
+  border-radius: 99px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  z-index: 10;
+}
+.dynamic-island span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--node);
+}
+
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 2px 10px;
+  color: var(--muted);
+  font: 8px var(--mono);
+  font-weight: 600;
+}
+
+.sketch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 10px var(--sans);
+  color: var(--text);
+  margin-bottom: 9px;
+  font-weight: 600;
+}
+.sketch-head strong {
+  color: var(--node);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mock-title {
+  font: 13px var(--sans);
+  color: var(--text);
+  margin: 6px 0 4px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.mock-sub {
+  font: 9px var(--sans);
+  color: var(--muted);
+  line-height: 1.35;
+}
+.mock-cover {
+  height: 76px;
+  border: 1px solid color-mix(in srgb, var(--node), transparent 45%);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(250, 45, 72, 0.2), rgba(175, 82, 222, 0.2));
+  display: grid;
+  place-items: center;
+  color: var(--node);
+  font-size: 26px;
+  margin: 6px 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.mock-cover.square {
+  height: 85px;
+  width: 85px;
+  margin: 8px auto;
+  border-radius: 12px;
+}
+.mock-input {
+  height: 23px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 5px 0;
+  padding: 4px 8px;
+  color: var(--muted);
+  font: 8px var(--sans);
+  background: rgba(255, 255, 255, 0.03);
+}
+.mock-pill {
+  display: inline-block;
+  border: 1px solid color-mix(in srgb, var(--node), transparent 60%);
+  border-radius: 99px;
+  padding: 3px 7px;
+  margin: 2px;
+  color: var(--text);
+  font: 8px var(--sans);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.04);
+}
+.mock-pill.active {
+  background: var(--node);
+  color: #fff;
+}
+.mock-btn {
+  display: block;
+  text-align: center;
+  padding: 6px 8px;
+  border: 1px solid var(--node);
+  border-radius: 99px;
+  color: var(--node);
+  font: 9px var(--sans);
+  margin: 7px auto;
+  width: 90%;
+  font-weight: 600;
+}
+.mock-btn.fill {
+  background: var(--node);
+  color: #ffffff;
+  border-color: var(--node);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--node), transparent 50%);
+}
+.mock-row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 4px 1px;
+  color: var(--text);
+  font: 9px var(--sans);
+}
+.mock-row b {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 8px;
+}
+.mock-art {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(250, 45, 72, 0.3), rgba(0,0,0,0.4));
+  display: grid;
+  place-items: center;
+  color: var(--node);
+  font-size: 11px;
+}
+.mock-nav {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  right: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+  display: flex;
+  justify-content: space-around;
+  color: var(--muted);
+  font: 7px var(--sans);
+  font-weight: 500;
+  background: var(--phone-inner);
+}
+.mock-progress {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+.mock-progress i {
+  display: block;
+  height: 100%;
+  width: 58%;
+  background: var(--node);
+  box-shadow: 0 0 10px var(--node);
+}
+.mock-bars {
+  height: 60px;
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 6px;
+  margin: 10px 0 6px;
+}
+.mock-bars i {
+  flex: 1;
+  border: 1px solid var(--node);
+  background: color-mix(in srgb, var(--node), transparent 60%);
+  border-radius: 3px 3px 0 0;
+}
+.mock-bars i:nth-child(1) { height: 42%; }
+.mock-bars i:nth-child(2) { height: 75%; }
+.mock-bars i:nth-child(3) { height: 58%; }
+.mock-bars i:nth-child(4) { height: 95%; }
+.mock-bars i:nth-child(5) { height: 82%; }
+.mock-bars i:nth-child(6) { height: 88%; }
+
+.node-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0 2px;
+}
+.node-title {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+.node-num {
+  font: 8px var(--mono);
+  color: var(--muted);
+  margin-top: 3px;
+}
+.role-tag {
+  font: 8px var(--mono);
+  letter-spacing: .06em;
+  font-weight: 700;
+  border: 1px solid color-mix(in srgb, var(--node), transparent 50%);
+  color: var(--node);
+  border-radius: 99px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--node), transparent 90%);
+}
+
+/* Connecting Arrows */
+.connector {
+  width: 68px;
+  height: 2px;
+  flex: none;
+  position: relative;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--section-accent), transparent 30%), color-mix(in srgb, var(--section-accent), white 10%));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--section-accent), transparent 50%);
+  transition: all .2s;
+}
+.connector::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--section-accent);
+}
+.connector:hover {
+  filter: brightness(1.6);
+  box-shadow: 0 0 20px var(--section-accent);
+}
+.connector .spark {
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 10px 3px var(--section-accent);
+  animation: travel 2.4s linear infinite;
+}
+.connector-label {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  font: 8px var(--mono);
+  color: var(--text);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .2s;
+  background: var(--panel);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.connector:hover .connector-label { opacity: 1; }
+
+/* Branching Bifurcation Section */
+.branch-zone {
+  position: relative;
+  padding: 35px 0 45px;
+  scroll-margin-top: 85px;
+}
+.branch-core {
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  padding: 14px 32px;
+  border: 1px solid rgba(250, 45, 72, 0.45);
+  border-radius: 16px;
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 40px rgba(250, 45, 72, 0.2);
+}
+.branch-core strong {
+  display: block;
+  color: var(--apple-red);
+  font: 800 15px var(--mono);
+  letter-spacing: .15em;
+}
+.branch-core span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: .1em;
+}
+.branch-stem {
+  width: 2px;
+  height: 25px;
+  margin: auto;
+  background: linear-gradient(var(--apple-red), rgba(250, 45, 72, 0.3));
+}
+.branch-fork {
+  max-width: 680px;
+  height: 30px;
+  margin: auto;
+  position: relative;
+  border-top: 2px solid rgba(250, 45, 72, 0.35);
+}
+.branch-fork::before, .branch-fork::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  width: 2px;
+  height: 30px;
+  background: linear-gradient(rgba(250, 45, 72, 0.4), transparent);
+}
+.branch-fork::before { left: 0; }
+.branch-fork::after { right: 0; }
+
+.branch-labels {
+  max-width: 860px;
+  margin: -2px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.branch-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  text-align: left;
+}
+.branch-label.oyente { --label: var(--oyente); }
+.branch-label.artista { --label: var(--artista); }
+.branch-label i {
+  font-style: normal;
+  font-size: 20px;
+  color: var(--label);
+}
+.branch-label strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--label);
+}
+.branch-label small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.reference-node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 160px;
+  min-height: 64px;
+  padding: 12px;
+  border: 1px dashed color-mix(in srgb, var(--section-accent), transparent 30%);
+  border-radius: 14px;
+  background: var(--card-bg);
+  color: var(--section-accent);
+  font: 9px var(--mono);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px 0 32px;
+  color: var(--muted);
+  font: 10px var(--mono);
+}
+.legend span { display: flex; align-items: center; gap: 8px; }
+.legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--dot), transparent 40%);
+}
+
+/* HUD & Minimap */
+.progress-hud {
+  position: fixed;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: grid;
+  gap: 4px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+}
+.progress-hud button {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font: 8px var(--mono);
+  cursor: pointer;
+  transition: all .15s;
+}
+.progress-hud button.active {
+  color: #fff;
+  background: var(--apple-red);
+  box-shadow: 0 0 14px var(--apple-red);
+  font-weight: 700;
+}
+.progress-readout {
+  position: fixed;
+  left: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 8px 12px;
+  color: var(--text);
+  font: 9px var(--mono);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  backdrop-filter: blur(15px);
+}
+.progress-hud:hover + .progress-readout { opacity: 1; }
+
+.minimap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  width: 170px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+.mini-title {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 8px var(--mono);
+  letter-spacing: .1em;
+  margin-bottom: 8px;
+}
+.mini-map { display: flex; align-items: center; gap: 3px; }
+.mini-group {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding-right: 5px;
+  margin-right: 4px;
+  border-right: 1px solid var(--line);
+}
+.mini-group:last-child { border: 0; margin: 0; padding: 0; }
+.mini-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--dot);
+  opacity: .5;
+  cursor: pointer;
+  transition: transform .2s, opacity .2s;
+}
+.mini-dot:hover, .mini-dot.active {
+  opacity: 1;
+  box-shadow: 0 0 10px var(--dot);
+  transform: scale(1.4);
+}
+
+/* Modal Inspection View */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(18px);
+}
+.modal.open { display: flex; animation: fade .2s ease both; }
+.modal-card {
+  width: min(990px, 100%);
+  max-height: min(840px, 94vh);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 80% 0%, rgba(250, 45, 72, 0.18), transparent 45%), var(--panel);
+  backdrop-filter: blur(35px) saturate(180%);
+  box-shadow: 0 35px 110px rgba(0,0,0,0.8), 0 0 70px rgba(250, 45, 72, 0.15);
+  animation: modal-in .3s ease both;
+}
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-tag {
+  font: 10px var(--mono);
+  letter-spacing: .15em;
+  color: var(--accent);
+  font-weight: 700;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  font-size: 18px;
+}
+.icon-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.modal-content {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  padding: 28px;
+}
+.modal-preview {
+  --node: var(--accent);
+  width: 220px;
+  justify-self: center;
+  pointer-events: none;
+}
+.modal-preview .phone-node {
+  width: 220px;
+  opacity: 1;
+  transform: none;
+  animation: none;
+  cursor: default;
+}
+.modal-preview .phone-node::after { display: none; }
+
+.modal-info h2 {
+  font-size: 32px;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  margin: 6px 0 10px;
+  font-weight: 700;
+}
+.modal-info > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 580px;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+.info-cell {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+.info-cell small {
+  display: block;
+  color: var(--muted);
+  font: 8px var(--mono);
+  letter-spacing: .12em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.info-cell strong {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text);
+}
+.flow-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+.flow-strip span { font: 10px var(--mono); color: var(--muted); }
+.flow-strip b { color: var(--accent); font-size: 14px; }
+.destinations {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.dest-link {
+  font: 9px var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-bg);
+  padding: 8px 12px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all .2s;
+}
+.dest-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.modal-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.modal-nav button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-bg);
+  padding: 9px 14px;
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.modal-nav button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.modal-count { color: var(--muted); font: 10px var(--mono); }
+
+/* Guided Presentation Controls Bar */
+.presentation {
+  position: fixed;
+  inset: auto 50% 24px auto;
+  transform: translateX(50%);
+  z-index: 45;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid rgba(250, 45, 72, 0.4);
+  border-radius: 99px;
+  background: var(--panel);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 16px 45px rgba(0,0,0,0.5);
+}
+.presentation.active { display: flex; animation: modal-in .25s ease both; }
+.presentation button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.presentation button:hover {
+  border-color: var(--apple-red);
+  color: var(--apple-red);
+}
+.present-label {
+  padding: 0 12px;
+  color: var(--text);
+  font: 10px var(--mono);
+  font-weight: 700;
+}
+
+/* Interactive Mode Glow */
+.interactive-mode .phone-node {
+  box-shadow: 0 0 30px color-mix(in srgb, var(--node), transparent 70%), 0 20px 48px rgba(0,0,0,0.6);
+}
+.interactive-mode .connector {
+  animation: flow-glow 1.8s ease-in-out infinite alternate;
+}
+.interactive-mode .connector .spark { display: block; }
+.connector .spark { display: none; }
+
+/* Spotlight for smooth scroll jump */
+.spotlight {
+  outline: 2px solid var(--apple-red) !important;
+  outline-offset: 6px;
+  box-shadow: 0 0 60px rgba(250, 45, 72, 0.4) !important;
+}
+
+/* Keyframe animations */
+@keyframes hero-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes node-in { from { opacity: 0; transform: translateY(20px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes pulse { 50% { opacity: .4; box-shadow: 0 0 4px var(--apple-red); } }
+@keyframes breathe { 50% { box-shadow: 0 0 60px rgba(250, 45, 72, 0.5), inset 0 0 35px rgba(250, 45, 72, 0.35); transform: scale(1.03); } }
+@keyframes travel { from { left: -5px; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { left: calc(100% - 1px); opacity: 0; } }
+@keyframes flow-glow { to { filter: brightness(1.7); box-shadow: 0 0 20px var(--section-accent); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Academic Info Cards Section (Same as Practica 03) */
+.academic-section {
+  width: 100%;
+  padding: 80px 40px 60px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+  overflow: hidden;
+}
+.academic-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(250, 45, 72, 0.7), rgba(175, 82, 222, 0.7), transparent);
+}
+.academic-cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px;
+}
+.academic-card {
+  flex: 0 1 calc(33.333% - 14px);
+  min-width: 280px;
+  background: var(--card-bg);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.academic-card:nth-child(4), .academic-card:nth-child(5) {
+  flex: 0 1 calc(40% - 10px);
+  max-width: 400px;
+}
+.academic-card.visible { opacity: 1; transform: translateY(0); }
+.academic-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(250, 45, 72, 0.4);
+  box-shadow: 0 20px 60px rgba(250, 45, 72, 0.15), 0 0 40px rgba(175, 82, 222, 0.1);
+}
+.academic-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FA2D48, #AF52DE);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.academic-card:hover::before { opacity: 1; }
+.academic-card .card-label {
+  font-family: var(--sans) !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  display: block;
+}
+.academic-card .card-value {
+  font-family: var(--sans) !important;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+.academic-card:nth-child(1) { transition-delay: 0.05s; }
+.academic-card:nth-child(2) { transition-delay: 0.15s; }
+.academic-card:nth-child(3) { transition-delay: 0.25s; }
+.academic-card:nth-child(4) { transition-delay: 0.35s; }
+.academic-card:nth-child(5) { transition-delay: 0.45s; }
+
+.academic-card:nth-child(1) .card-label { color: #FA2D48; }
+.academic-card:nth-child(2) .card-label { color: #FF7B00; }
+.academic-card:nth-child(3) .card-label { color: #AF52DE; }
+.academic-card:nth-child(4) .card-label { color: #007AFF; }
+.academic-card:nth-child(5) .card-label { color: #34C759; }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: .08em;
+}
+.footer strong { color: var(--text); }
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr .75fr; gap: 15px; }
+  .progress-hud { left: 8px; }
+  .progress-readout { left: 45px; }
+  .minimap { width: 140px; }
+}
+@media (max-width: 680px) {
+  .topbar { height: 56px; padding: 0 12px 0 65px; }
+  .brand { font-size: 11px; }
+  .topnav {
+    position: fixed; top: 56px; left: 0; right: 0;
+    justify-content: center; padding: 8px 0;
+    background: var(--panel); border-bottom: 1px solid var(--line);
+  }
+  .hero { padding: 60px 0 35px; grid-template-columns: 1fr; }
+  .hero-visual { grid-row: 1; min-height: 240px; }
+  .orbit { width: 230px; }
+  .core { width: 75px; height: 75px; font-size: 24px; }
+  .section h2 { font-size: 24px; }
+  .track { padding: 45px 16px 25px; min-height: 440px; }
+  .phone-node { width: 195px; height: 330px; }
+  .progress-hud { display: none; }
+  .minimap { right: 8px; bottom: 8px; width: 125px; }
+  .modal-content { grid-template-columns: 1fr; padding: 18px; }
+  .modal-preview { display: none; }
+  .academic-card { flex: 1 1 100% !important; max-width: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Adaptive Apple Logo in Top Left Corner -->
+<svg id="absolute-corner-apple" viewBox="0 0 384 512" aria-label="Apple Logo" role="img">
+  <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+</svg>
+
+<!-- Background Particle Canvas -->
+<canvas id="particles" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:0"></canvas>
+
+<!-- Sticky Header Bar -->
+<header class="topbar">
+  <a class="brand" href="#overview" aria-label="Apple Music Flow, inicio">
+    <span class="brand-badge">♫</span>
+    APPLE MUSIC UX FLOW
+  </a>
+  <nav class="topnav" aria-label="Navegación principal">
+    <button class="active" data-scroll="overview">Overview</button>
+    <button data-scroll="shared">Compartidas</button>
+    <button data-scroll="listener">Oyente</button>
+    <button data-scroll="artist">Artista</button>
+  </nav>
+  <div class="top-tools">
+    <button id="themeToggle" class="toolbtn theme-btn" aria-label="Cambiar modo claro y oscuro" title="Cambiar tema">◐ TEMA</button>
+    <button id="interactiveToggle" class="toolbtn" aria-pressed="false">◉ MODO INTERACTIVO</button>
+    <button id="presentStart" class="toolbtn present">▶ PRESENTAR</button>
+  </div>
+</header>
+
+<!-- Progression HUD and Minimap -->
+<aside id="progressHud" class="progress-hud" aria-label="Progreso por pantallas"></aside>
+<div id="progressReadout" class="progress-readout" aria-live="polite">PANTALLA 01 / 19</div>
+
+<aside class="minimap" aria-label="Minimapa de pantallas">
+  <div class="mini-title"><span>MAPA DE RUTA</span><span>19 NODOS</span></div>
+  <div id="miniMap" class="mini-map"></div>
+</aside>
+
+<main class="shell">
+  <!-- Hero Section -->
+  <section id="overview" class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">INTEGRADORA · PRÁCTICA 06 · ARCHIFY & UX ARCHITECTURE</div>
+      <h1>Diagrama de Secuencia<br>de Pantallas<br><span class="title-gradient">— Apple Music</span></h1>
+      <div class="hero-sub">Aplicación móvil iOS · 2 Roles (Oyente y Artista) · 19 Sketches / Wireframes interactivos</div>
+      <p class="hero-desc">
+        Continuación de la <strong>Práctica 03 (Modelo CANVAS de Apple Music)</strong>. Este diagrama modela la arquitectura de navegación y secuencia de pantallas móviles para el ecosistema de Apple Music. Explora el flujo desde la autenticación con Apple ID y el descubrimiento de audio Lossless, hasta la experiencia de reproducción espacial para el <em>Oyente</em> y el módulo de analítica y gestión para el <em>Artista</em>.
+      </p>
+      <div class="chips">
+        <span class="chip"><b>19</b> PANTALLAS</span>
+        <span class="chip"><b>02</b> ROLES (OYENTE & ARTISTA)</span>
+        <span class="chip"><b>10</b> COMPARTIDAS</span>
+        <span class="chip"><b>05</b> OYENTE</span>
+        <span class="chip"><b>04</b> ARTISTA</span>
+        <span class="chip">iOS SKETCH / WIREFRAME</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit">
+        <div class="orbit-line"></div>
+        <div class="core">♫</div>
+        <div class="orbital one">10</div>
+        <div class="orbital two">04</div>
+        <div class="orbital three">05</div>
+        <div class="orbital four">01</div>
+      </div>
+      <div class="live-indicator"><i></i> LIVE FLOW</div>
+    </div>
+  </section>
+
+  <!-- Track 01: Pantallas Compartidas -->
+  <section class="section" id="shared" style="--section-accent:var(--apple-red)">
+    <div class="section-head">
+      <div>
+        <div class="sec-kicker">01 / EXPERIENCIA BASE COMPARTIDA</div>
+        <h2>Pantallas <em>compartidas</em></h2>
+        <p class="section-desc">El recorrido central del ecosistema Apple Music antes de bifurcarse hacia los roles especializados.</p>
+      </div>
+      <span class="count">10 PANTALLAS · AMBOS ROLES</span>
+    </div>
+    <div class="track-shell">
+      <div class="track" id="sharedTrack" aria-label="Secuencia horizontal de 10 pantallas compartidas"></div>
+    </div>
+  </section>
+
+  <!-- Bifurcation Branch Zone -->
+  <section id="branch" class="branch-zone" aria-label="Punto de división de roles">
+    <div class="branch-core">
+      <strong>HOME & PERFIL</strong>
+      <span>PUNTO DE BIFURCACIÓN DE EXPERIENCIA</span>
+    </div>
+    <div class="branch-stem"></div>
+    <div class="branch-fork"></div>
+    <div class="branch-labels">
+      <div class="branch-label oyente">
+        <i>↙</i>
+        <div>
+          <strong>ROL 1: USUARIO / OYENTE</strong>
+          <small>Spatial Audio · Apple Music Sing · Playlists · Descargas Lossless</small>
+        </div>
+      </div>
+      <div class="branch-label artista">
+        <i>↘</i>
+        <div>
+          <strong>ROL 2: ARTISTA / CREADOR</strong>
+          <small>Apple Music for Artists · Métricas · Shazams · Catálogo</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Track 02: Rol Oyente -->
+  <section class="section" id="listener" style="--section-accent:var(--oyente)">
+    <div class="section-head">
+      <div>
+        <div class="sec-kicker">02 / FLUJO DE CONSUMO Y EXPERIENCIA AUDIÓFILA</div>
+        <h2>Usuario <em>· Oyente</em></h2>
+        <p class="section-desc">Flujo especializado en reproducción inmersiva, letras en vivo sincronizadas y curaduría de biblioteca.</p>
+      </div>
+      <span class="count">5 PANTALLAS ESPECÍFICAS</span>
+    </div>
+    <div class="track-shell">
+      <div class="track" id="listenerTrack" aria-label="Secuencia horizontal de 5 pantallas de usuario oyente"></div>
+    </div>
+  </section>
+
+  <!-- Track 03: Rol Artista -->
+  <section class="section" id="artist" style="--section-accent:var(--artista)">
+    <div class="section-head">
+      <div>
+        <div class="sec-kicker">03 / FLUJO DE GESTIÓN Y ANALÍTICA ARTÍSTICA</div>
+        <h2>Artista <em>· Creador Musical</em></h2>
+        <p class="section-desc">Flujo móvil para músicos, sellos y curadores a través del portal Apple Music for Artists.</p>
+      </div>
+      <span class="count">4 PANTALLAS ESPECÍFICAS</span>
+    </div>
+    <div class="track-shell">
+      <div class="track" id="artistTrack" aria-label="Secuencia horizontal de 4 pantallas de artista creador"></div>
+    </div>
+  </section>
+
+  <!-- Flow Legend -->
+  <div class="legend" aria-label="Leyenda">
+    <span><i style="--dot:var(--apple-red)"></i>COMPARTIDA</span>
+    <span><i style="--dot:var(--oyente)"></i>OYENTE</span>
+    <span><i style="--dot:var(--artista)"></i>ARTISTA</span>
+    <span>→ SECUENCIA PRINCIPAL</span>
+    <span>↶ RETORNO</span>
+    <span style="color:var(--apple-red)">✦ INTERACCIÓN / EVENTO</span>
+  </div>
+
+  <!-- Academic Cards Section (Identical to Practica 03) -->
+  <div class="academic-section">
+    <div class="academic-cards-grid">
+      <div class="academic-card">
+        <span class="card-label">Programa Académico</span>
+        <span class="card-value">Ingeniería en Desarrollo y Gestión de Software</span>
+      </div>
+      <div class="academic-card">
+        <span class="card-label">Docente</span>
+        <span class="card-value">M.T.I Marco A. Ramirez Hernández</span>
+      </div>
+      <div class="academic-card">
+        <span class="card-label">Periodo</span>
+        <span class="card-value">Septiembre - Diciembre 2026</span>
+      </div>
+      <div class="academic-card">
+        <span class="card-label">Alumno</span>
+        <span class="card-value">Francisco García García</span>
+      </div>
+      <div class="academic-card">
+        <span class="card-label">Matrícula</span>
+        <span class="card-value">230758</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div>
+      <strong>PRÁCTICA 06 · DIAGRAMA DE SECUENCIA DE PANTALLAS (SKETCHES) — APPLE MUSIC</strong><br><br>
+      Asignatura de Integradora · Modelo Arquitectónico de Flujo UX Móvil · 19 Pantallas · 2 Roles (Oyente & Artista)
+    </div>
+    <div style="text-align:right">
+      APPLE MUSIC UX ARCHITECTURE<br>
+      INGENIERÍA EN DESARROLLO Y GESTIÓN DE SOFTWARE · 2026
+    </div>
+  </footer>
+</main>
+
+<!-- Detailed Screen Inspection Modal -->
+<section id="screenModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-top">
+      <span id="modalTag" class="modal-tag">PANTALLA 01 · COMPARTIDA</span>
+      <button id="modalClose" class="icon-button" aria-label="Cerrar modal">×</button>
+    </div>
+    <div class="modal-content">
+      <div id="modalPreview" class="modal-preview"></div>
+      <div class="modal-info">
+        <div class="modal-count" id="modalCount">PANTALLA 01 / 19</div>
+        <h2 id="modalTitle">Título de la Pantalla</h2>
+        <p id="modalPurpose">Descripción detallada del propósito y función dentro de la aplicación móvil.</p>
+        <div id="infoGrid" class="info-grid"></div>
+        <div class="sec-kicker">SECUENCIA DE NAVEGACIÓN</div>
+        <div id="flowStrip" class="flow-strip"></div>
+        <div id="destinations" class="destinations"></div>
+        <div class="modal-nav">
+          <button id="prevScreen">← ANTERIOR</button>
+          <span id="modalPosition" class="modal-count"></span>
+          <button id="nextScreen">SIGUIENTE →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Guided Presentation Floating Bar -->
+<div id="presentation" class="presentation" role="group" aria-label="Controles de presentación de flujo">
+  <button id="presentPrev" aria-label="Pantalla anterior">←</button>
+  <span class="present-label" id="presentLabel">PANTALLA 01 / 19</span>
+  <button id="presentPause" aria-label="Pausar o reanudar">Ⅱ</button>
+  <button id="presentNext" aria-label="Siguiente pantalla">→</button>
+  <button id="presentExit" aria-label="Salir de presentación">×</button>
+</div>
+
+<!-- Main Application & Animation Script -->
+<script>
+const screens = [
+  // 10 Pantallas Compartidas
+  {
+    id: 'splash',
+    n: '01',
+    name: 'Splash / Inicio de App',
+    role: 'shared',
+    kind: 'splash',
+    purpose: 'Carga el entorno de Apple Music, renderiza la Dynamic Island y verifica la sesión activa de Apple ID.',
+    action: 'Verificar credenciales o inicializar',
+    from: 'Icono de la app en iOS Springboard',
+    to: 'Inicio de Sesión (Apple ID) o Home',
+    interaction: 'El sistema valida automáticamente iCloud/Face ID; si no hay sesión, transiciona a la autenticación.',
+    flow: ['splash', 'login', 'subscription']
+  },
+  {
+    id: 'login',
+    n: '02',
+    name: 'Acceso con Apple ID',
+    role: 'shared',
+    kind: 'login',
+    purpose: 'Autenticación nativa mediante Face ID / Touch ID o contraseña de la cuenta de Apple (Apple Account).',
+    action: 'Autenticar con Face ID',
+    from: 'Splash Screen',
+    to: 'Suscripción o Preferencias',
+    interaction: 'El usuario presiona dos veces el botón lateral o introduce credenciales para ingresar a la plataforma.',
+    flow: ['splash', 'login', 'subscription']
+  },
+  {
+    id: 'subscription',
+    n: '03',
+    name: 'Planes de Suscripción',
+    role: 'shared',
+    kind: 'subscription',
+    purpose: 'Presentación de planes (Individual, Familiar, Estudiante) con audio Lossless y Dolby Atmos incluidos.',
+    action: 'Seleccionar plan y confirmar suscripción',
+    from: 'Inicio de sesión / Onboarding',
+    to: 'Preferencias Musicales / Home',
+    interaction: 'El usuario elige su modalidad de pago sin anuncios y confirma mediante compra integrada de App Store.',
+    flow: ['login', 'subscription', 'prefs']
+  },
+  {
+    id: 'prefs',
+    n: '04',
+    name: 'Preferencias & Géneros',
+    role: 'shared',
+    kind: 'prefs',
+    purpose: 'Calibra los algoritmos de curaduría humana y recomendaciones según géneros y artistas preferidos.',
+    action: 'Pulsar burbujas de afinidad musical',
+    from: 'Planes de suscripción',
+    to: 'Home — Escuchar Ahora',
+    interaction: 'El usuario toca una o dos veces las esferas de géneros musicales para asignar prioridad y guarda.',
+    flow: ['subscription', 'prefs', 'home']
+  },
+  {
+    id: 'home',
+    n: '05',
+    name: 'Home — Escuchar Ahora',
+    role: 'shared',
+    kind: 'home',
+    purpose: 'Pantalla principal con Top Picks, estaciones de radio exclusivas (Apple Music 1) y accesos directos.',
+    action: 'Explorar contenido o reproducir mix diario',
+    from: 'Preferencias / Login / Tab Bar',
+    to: 'Buscador / Biblioteca / Now Playing',
+    interaction: 'Navegación por carruseles horizontales inmersivos con mini-reproductor persistente en la base.',
+    flow: ['prefs', 'home', 'search']
+  },
+  {
+    id: 'search',
+    n: '06',
+    name: 'Buscador & Categorías',
+    role: 'shared',
+    kind: 'search',
+    purpose: 'Motor de búsqueda predictivo con soporte de búsqueda por letra de canción, charts y estados de ánimo.',
+    action: 'Escribir consulta o dictar con Siri',
+    from: 'Barra de navegación inferior (Tab Bar)',
+    to: 'Resultados de Búsqueda',
+    interaction: 'El usuario escribe un término, letra recordada o selecciona una categoría visual destacada.',
+    flow: ['home', 'search', 'results']
+  },
+  {
+    id: 'results',
+    n: '07',
+    name: 'Resultados de Búsqueda',
+    role: 'shared',
+    kind: 'results',
+    purpose: 'Muestra coincidencias organizadas por canciones, artistas verificados, álbumes Spatial y playlists.',
+    action: 'Seleccionar canción o álbum',
+    from: 'Buscador',
+    to: 'Detalle de Álbum / Now Playing',
+    interaction: 'Tocar una canción inicia la reproducción directa; tocar un álbum abre su detalle completo.',
+    flow: ['search', 'results', 'player']
+  },
+  {
+    id: 'profile',
+    n: '08',
+    name: 'Cuenta Apple & Perfil',
+    role: 'shared',
+    kind: 'profile',
+    purpose: 'Gestión de perfil social, amigos seguidos, suscripción de Apple One y acceso a Apple Music for Artists.',
+    action: 'Gestionar cuenta o cambiar a rol Artista',
+    from: 'Avatar superior en Home / Biblioteca',
+    to: 'Configuración / Panel de Artista',
+    interaction: 'Permite editar datos de escucha comunitaria o bifurcar hacia la administración de creador.',
+    flow: ['home', 'profile', 'artistprofile']
+  },
+  {
+    id: 'library',
+    n: '09',
+    name: 'Biblioteca Central',
+    role: 'shared',
+    kind: 'library',
+    purpose: 'Reúne listas de reproducción, música descargada offline con badge Lossless, álbumes y favoritos.',
+    action: 'Filtrar biblioteca o reproducir',
+    from: 'Tab Bar inferior',
+    to: 'Detalle de Playlist / Crear Playlist',
+    interaction: 'Los chips superiores filtran por Descargas, Playlists o Álbumes; tocar un ítem abre su vista.',
+    flow: ['home', 'library', 'playlist']
+  },
+  {
+    id: 'player',
+    n: '10',
+    name: 'Now Playing (Reproductor)',
+    role: 'shared',
+    kind: 'player',
+    purpose: 'Reproductor inmersivo con arte dinámico, indicadores Dolby Atmos / Lossless, AirPlay 2 y letras.',
+    action: 'Controlar reproducción / abrir letras',
+    from: 'Mini-reproductor en cualquier pantalla',
+    to: 'Letras en Vivo / Cola Up Next',
+    interaction: 'Deslizar hacia arriba expande el reproductor a pantalla completa; botón de micrófono abre Sing.',
+    flow: ['results', 'player', 'lyrics']
+  },
+
+  // 5 Pantallas Específicas de Rol Oyente
+  {
+    id: 'playlist',
+    n: '11',
+    name: 'Detalle de Álbum / Playlist',
+    role: 'listener',
+    kind: 'playlist',
+    purpose: 'Vista inmersiva con portada animada en alta resolución, audio espacial y listado completo de temas.',
+    action: 'Reproducción aleatoria o añadir a biblioteca',
+    from: 'Biblioteca compartida / Resultados',
+    to: 'Now Playing / Crear Playlist',
+    interaction: 'Pulsar "Reproducir" inicia el álbum completo; pulsar "+" agrega el álbum a la nube de iCloud.',
+    flow: ['library', 'playlist', 'create']
+  },
+  {
+    id: 'create',
+    n: '12',
+    name: 'Crear Nueva Playlist',
+    role: 'listener',
+    kind: 'create',
+    purpose: 'Diseñador de listas con asignación de portada animada prediseñada, descripción y privacidad.',
+    action: 'Guardar y agregar temas sugeridos',
+    from: 'Detalle de Playlist / Biblioteca',
+    to: 'Playlist creada en Biblioteca',
+    interaction: 'El usuario define nombre, estilo visual y confirma la lista sincronizada en todos sus dispositivos.',
+    flow: ['playlist', 'create', 'library']
+  },
+  {
+    id: 'lyrics',
+    n: '13',
+    name: 'Letras & Apple Music Sing',
+    role: 'listener',
+    kind: 'lyrics',
+    purpose: 'Visualizador de letras en tiempo real sincronizadas sílaba a sílaba con control de volumen de la voz.',
+    action: 'Ajustar fader de voz para karaoke',
+    from: 'Now Playing Screen',
+    to: 'Now Playing / Cola Up Next',
+    interaction: 'Deslizar el fader de Sing atenúa la pista vocal original del artista para cantar en tiempo real.',
+    flow: ['player', 'lyrics', 'queue']
+  },
+  {
+    id: 'queue',
+    n: '14',
+    name: 'Cola Up Next & Autoplay',
+    role: 'listener',
+    kind: 'queue',
+    purpose: 'Administra las canciones que sonarán a continuación con reordenamiento táctil y modo reproducción infinita.',
+    action: 'Reordenar canciones o activar Autoplay',
+    from: 'Now Playing / Letras',
+    to: 'Now Playing',
+    interaction: 'Arrastrar el control de lista cambia el orden; activar infinito reproduce temas similares al terminar.',
+    flow: ['lyrics', 'queue', 'player']
+  },
+  {
+    id: 'audiosettings',
+    n: '15',
+    name: 'Ajustes de Audio Lossless',
+    role: 'listener',
+    kind: 'listener',
+    purpose: 'Configuración técnica para audiófilos: ALAC hasta 24-bit/192 kHz, Dolby Atmos y descarga de audio espacial.',
+    action: 'Seleccionar calidad Hi-Res Lossless',
+    from: 'Perfil / Ajustes de la App',
+    to: 'Perfil / Retorno a reproducción',
+    interaction: 'Permite alternar entre Lossless estándar (24-bit/48kHz) y Hi-Res Lossless con DAC externo.',
+    flow: ['profile', 'audiosettings', 'player']
+  },
+
+  // 4 Pantallas Específicas de Rol Artista
+  {
+    id: 'artistprofile',
+    n: '16',
+    name: 'Perfil Público de Artista',
+    role: 'artist',
+    kind: 'artistprofile',
+    purpose: 'Página oficial del artista con banner en 4K, insignia de verificación, canciones top y acceso de gestión.',
+    action: 'Pulsar botón "Gestionar en Apple Music for Artists"',
+    from: 'Perfil de usuario / Búsqueda',
+    to: 'Panel de Control de Artista',
+    interaction: 'El creador verificado activa la vista administrativa para auditar su presencia musical.',
+    flow: ['profile', 'artistprofile', 'dashboard']
+  },
+  {
+    id: 'dashboard',
+    n: '17',
+    name: 'Panel Apple Music for Artists',
+    role: 'artist',
+    kind: 'dashboard',
+    purpose: 'Dashboard analítico con métricas en tiempo real: reproducciones globales, oyentes únicos y Shazams.',
+    action: 'Consultar tendencias e hitos (Milestones)',
+    from: 'Perfil de Artista',
+    to: 'Métricas de Lugares / Catálogo',
+    interaction: 'Las tarjetas táctiles desglosan picos de escucha, nuevos seguidores y actividad en tiempo real.',
+    flow: ['artistprofile', 'dashboard', 'analytics']
+  },
+  {
+    id: 'analytics',
+    n: '18',
+    name: 'Lugares & Playlists Editoriales',
+    role: 'artist',
+    kind: 'analytics',
+    purpose: 'Mapa de calor global con ciudades donde más suena su música e inclusión en playlists curadas por Apple.',
+    action: 'Filtrar por ciudad (CDMX, Tokio, NY, etc.)',
+    from: 'Panel de Artista',
+    to: 'Gestión de Catálogo',
+    interaction: 'El artista analiza qué países generan más reproducciones y qué curadores añadieron sus temas.',
+    flow: ['dashboard', 'analytics', 'content']
+  },
+  {
+    id: 'content',
+    n: '19',
+    name: 'Catálogo & Lanzamientos',
+    role: 'artist',
+    kind: 'content',
+    purpose: 'Gestión discográfica: estado de singles, álbumes programados y certificación Apple Digital Masters.',
+    action: 'Auditar metadatos y programar prelanzamiento',
+    from: 'Panel de Artista / Analytics',
+    to: 'Panel de Artista / Dashboard',
+    interaction: 'Muestra fechas de publicación, control de calidad Dolby Atmos y estadísticas track por track.',
+    flow: ['analytics', 'content', 'dashboard']
+  }
+];
+
+const labelRole = { shared: 'COMPARTIDA', listener: 'OYENTE', artist: 'ARTISTA' };
+const accent = { shared: '--apple-red', listener: '--oyente', artist: '--artista' };
+
+const routes = {
+  shared: screens.filter(s => s.role === 'shared').map(s => s.id),
+  listener: screens.filter(s => s.role === 'listener').map(s => s.id),
+  artist: screens.filter(s => s.role === 'artist').map(s => s.id)
+};
+
+const links = {
+  splash: ['login', 'subscription'],
+  login: ['subscription', 'prefs', 'home'],
+  subscription: ['prefs', 'home'],
+  prefs: ['home'],
+  home: ['search', 'profile', 'library', 'player'],
+  search: ['results', 'home'],
+  results: ['player', 'playlist', 'home'],
+  profile: ['audiosettings', 'artistprofile', 'home'],
+  library: ['playlist', 'create', 'player'],
+  player: ['lyrics', 'queue', 'library'],
+  playlist: ['create', 'player', 'library'],
+  create: ['playlist', 'library'],
+  lyrics: ['queue', 'player'],
+  queue: ['player', 'lyrics'],
+  audiosettings: ['profile', 'player'],
+  artistprofile: ['dashboard', 'profile'],
+  dashboard: ['analytics', 'content', 'artistprofile'],
+  analytics: ['content', 'dashboard'],
+  content: ['dashboard']
+};
+
+function mockRows(names) {
+  return names.map((name, i) => `
+    <div class="mock-row">
+      <span class="mock-art">${i === 0 ? '♫' : '♪'}</span>
+      <span style="flex:1">${name}<br><small style="color:var(--muted)">Spatial Audio · 3:42</small></span>
+      <b>${i === 0 ? '▶' : '•••'}</b>
+    </div>
+  `).join('');
+}
+
+function sketch(s) {
+  const dynamicIsland = `<div class="dynamic-island"><span></span></div>`;
+  const head = `
+    ${dynamicIsland}
+    <div class="sketch-head">
+      <strong>${s.role === 'shared' ? '♫ Music' : s.role === 'artist' ? '✦ Artists' : '♫ Sing'}</strong>
+      <span style="font-size:7px;color:var(--muted)">Lossless 24-bit</span>
+    </div>
+  `;
+
+  switch(s.kind) {
+    case 'splash':
+      return head + `
+        <div style="text-align:center;padding-top:28px">
+          <div style="font-size:36px;color:var(--node);margin-bottom:4px">♫</div>
+          <div class="mock-title">Apple Music</div>
+          <div class="mock-sub">Audio sin pérdida y sonido espacial</div>
+          <div class="mock-progress"><i></i></div>
+          <div class="mock-pill active" style="margin-top:14px">Dolby Atmos</div>
+        </div>
+      `;
+
+    case 'login':
+      return head + `
+        <div class="mock-title">Apple Account</div>
+        <div class="mock-sub">Inicia sesión con tu Apple ID</div>
+        <div class="mock-input">usuario@icloud.com</div>
+        <div class="mock-input">••••••••••••</div>
+        <div class="mock-btn fill">Continuar con Face ID ☺</div>
+        <div class="mock-sub" style="text-align:center;margin-top:5px">Privacidad de Apple</div>
+      `;
+
+    case 'subscription':
+      return head + `
+        <div class="mock-title">Elige tu Plan</div>
+        <div class="mock-sub">Sin anuncios. 100M+ canciones.</div>
+        <div class="mock-row" style="background:rgba(255,255,255,0.04);padding:6px;border-radius:8px">
+          <span style="flex:1"><b>Individual</b><br><small>$10.99 / mes</small></span>
+          <span class="mock-pill active">Elegir</span>
+        </div>
+        <div class="mock-row" style="padding:6px">
+          <span style="flex:1"><b>Familiar</b><br><small>Hasta 6 cuentas</small></span>
+          <b>›</b>
+        </div>
+        <div class="mock-btn fill">Iniciar prueba gratis</div>
+      `;
+
+    case 'prefs':
+      return head + `
+        <div class="mock-title">Tus Gustos</div>
+        <div class="mock-sub">Toca tus géneros favoritos</div>
+        <div style="margin:8px 0">
+          ${['Pop','Rock','Electrónica','Indie','Hip-Hop','Jazz','R&B','Clásica'].map((x,i)=>`<span class="mock-pill ${i<3?'active':''}">${x}</span>`).join('')}
+        </div>
+        <div class="mock-btn fill">Continuar a Inicio</div>
+      `;
+
+    case 'home':
+      return head + `
+        <div class="mock-title">Escuchar Ahora</div>
+        <div class="mock-sub">Para Francisco · Nuevos Lanzamientos</div>
+        <div class="mock-cover">♫ Estación Personal</div>
+        ${mockRows(['Top Hits Spatial'])}
+        <div class="mock-nav">⌂ Inicio　⌕ Explorar　▤ Biblioteca</div>
+      `;
+
+    case 'search':
+      return head + `
+        <div class="mock-title">Explorar & Buscar</div>
+        <div class="mock-input">⌕ Artistas, canciones o letras</div>
+        <div class="mock-sub" style="margin-top:6px"><b>GÉNEROS DESTACADOS</b></div>
+        <div>
+          ${['Spatial Audio','Novedades','Éxitos','Relax'].map(x=>`<span class="mock-pill">${x}</span>`).join('')}
+        </div>
+        <div class="mock-cover" style="height:55px;font-size:18px">♫ Top 100 Global</div>
+        <div class="mock-nav">⌂ Inicio　⌕ Explorar　▤ Biblioteca</div>
+      `;
+
+    case 'results':
+      return head + `
+        <div class="mock-title">Resultados</div>
+        <div class="mock-input">⌕ Starboy Spatial</div>
+        ${mockRows(['The Weeknd · Starboy','Daft Punk · Collab','Álbum · Lossless'])}
+        <div class="mock-nav">⌂ Inicio　⌕ Explorar　▤ Biblioteca</div>
+      `;
+
+    case 'profile':
+      return head + `
+        <div class="mock-cover square" style="border-radius:50%;width:64px;height:64px">☺</div>
+        <div class="mock-title" style="text-align:center">Francisco G.</div>
+        <div class="mock-sub" style="text-align:center">Suscripción Apple One Activa</div>
+        <div class="mock-btn" style="margin-top:10px">Audio Hi-Res Lossless</div>
+        <div class="mock-btn fill" style="background:var(--apple-purple);border-color:var(--apple-purple)">Portal de Artistas ↗</div>
+        <div class="mock-nav">⌂ Inicio　⌕ Explorar　▤ Biblioteca</div>
+      `;
+
+    case 'library':
+      return head + `
+        <div class="mock-title">Biblioteca</div>
+        <div><span class="mock-pill active">Playlists</span><span class="mock-pill">Descargas</span></div>
+        ${mockRows(['Mis Favoritas Hi-Res','Chill Spatial Mix','Música Descargada'])}
+        <div class="mock-nav">⌂ Inicio　⌕ Explorar　▤ Biblioteca</div>
+      `;
+
+    case 'player':
+      return head + `
+        <div class="mock-sub" style="text-align:center">REPRODUCIENDO EN LOSSLESS</div>
+        <div class="mock-cover square">♫</div>
+        <div class="mock-title" style="text-align:center">Blinding Lights</div>
+        <div class="mock-sub" style="text-align:center">The Weeknd · Dolby Atmos</div>
+        <div class="mock-progress"><i></i></div>
+        <div style="text-align:center;font-size:16px;margin:4px 0">◁　Ⅱ　▷</div>
+        <div style="text-align:center;font-size:11px;color:var(--node)">❝ Letras / Sing　◗ AirPlay</div>
+      `;
+
+    case 'playlist':
+      return head + `
+        <div class="mock-cover" style="height:60px">♫</div>
+        <div class="mock-title">After Hours (Spatial)</div>
+        <div class="mock-sub">Álbum · 14 canciones · Apple Digital Master</div>
+        <div class="mock-btn fill">▶ Reproducir Álbum</div>
+        ${mockRows(['Alone Again','Too Late'])}
+      `;
+
+    case 'create':
+      return head + `
+        <div class="mock-title">Nueva Playlist</div>
+        <div class="mock-cover" style="height:55px;font-size:20px">＋ Portada</div>
+        <div class="mock-input">Nombre de la lista</div>
+        <div class="mock-input">Descripción opcional</div>
+        <div class="mock-pill active">Pública en perfil</div>
+        <div class="mock-btn fill">Crear Playlist</div>
+      `;
+
+    case 'lyrics':
+      return head + `
+        <div class="mock-title">Apple Music Sing</div>
+        <div class="mock-sub" style="color:var(--node)">❝ I said, ooh, I'm blinded by the lights...</div>
+        <div style="color:var(--muted);font-size:9px;margin:6px 0">❝ No, I can't sleep until I feel your touch...</div>
+        <div class="mock-row">
+          <span style="font-size:14px">🎤</span>
+          <div class="mock-progress" style="flex:1"><i style="width:75%"></i></div>
+          <b style="color:var(--node)">Fader Sing</b>
+        </div>
+      `;
+
+    case 'queue':
+      return head + `
+        <div class="mock-title">A Continuación</div>
+        <div class="mock-sub">REPRODUCCIÓN INFINITA (AUTOPLAY) ✦</div>
+        <div class="mock-row" style="color:var(--node)"><span>▶</span><span style="flex:1">Save Your Tears</span><b>01</b></div>
+        ${mockRows(['In Your Eyes','Hardest to Love'])}
+      `;
+
+    case 'listener': // audiosettings
+      return head + `
+        <div class="mock-title">Calidad de Audio</div>
+        <div class="mock-sub">Configuración de reproducción</div>
+        <div class="mock-row"><span style="flex:1">Audio Lossless (ALAC)</span><b style="color:var(--node)">ACTIVO</b></div>
+        <div class="mock-row"><span style="flex:1">Hi-Res Lossless (192kHz)</span><b>24-bit</b></div>
+        <div class="mock-row"><span style="flex:1">Dolby Atmos</span><b>Siempre</b></div>
+        <div class="mock-btn fill">Guardar Calidad</div>
+      `;
+
+    case 'artistprofile':
+      return head + `
+        <div class="mock-cover square">✦</div>
+        <div class="mock-title">Perfil de Artista</div>
+        <div class="mock-sub">Artista Verificado ✓ · 84.5M Oyentes</div>
+        <div class="mock-row"><span style="flex:1">Catálogo discográfico</span><b>18 álbumes</b></div>
+        <div class="mock-btn fill">Panel de Creador</div>
+      `;
+
+    case 'dashboard':
+      return head + `
+        <div class="mock-title">Music for Artists</div>
+        <div class="mock-row"><span style="flex:1">Reproducciones Totales</span><b style="color:var(--node)">14.2M ↗</b></div>
+        <div class="mock-row"><span style="flex:1">Oyentes Diarios</span><b>3.1M</b></div>
+        <div class="mock-row"><span style="flex:1">Shazams Registrados</span><b>+480k</b></div>
+        <div class="mock-btn fill">Métricas Globales</div>
+      `;
+
+    case 'analytics':
+      return head + `
+        <div class="mock-title">Lugares & Playlists</div>
+        <div class="mock-sub">ÚLTIMOS 30 DÍAS GLOBALES</div>
+        <div class="mock-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mock-row"><span style="flex:1">1. Ciudad de México</span><b>2.4M streams</b></div>
+        <div class="mock-row"><span style="flex:1">2. Los Ángeles</span><b>1.8M streams</b></div>
+      `;
+
+    case 'content':
+      return head + `
+        <div class="mock-title">Discografía & Lanzamientos</div>
+        <div class="mock-sub">CATÁLOGO OFICIAL APPLE MUSIC</div>
+        ${['Nuevo Sencillo Spatial','Álbum Master 2026','Prelanzamiento'].map((x,i)=>`
+          <div class="mock-row">
+            <span class="mock-art">♫</span>
+            <span style="flex:1">${x}<br><small style="color:var(--muted)">${i===0?'Apple Digital Master':'En revisión'}</small></span>
+            <b>›</b>
+          </div>
+        `).join('')}
+        <div class="mock-btn fill">＋ Gestionar Lanzamiento</div>
+      `;
+  }
+}
+
+function card(s, index) {
+  return `
+    <div class="node-slot">
+      <button class="phone-node" data-screen="${s.id}" style="--delay:${Math.min(index * 40, 360)}ms" aria-label="Abrir pantalla ${s.n}: ${s.name}" aria-haspopup="dialog">
+        <div class="phone-frame">
+          <div class="phone-status">
+            <span>9:41</span>
+            <span>5G ▰</span>
+          </div>
+          ${sketch(s)}
+          <div class="mock-nav">⌂ Inicio　⌕ Explorar　▤ Biblioteca</div>
+        </div>
+        <div class="node-caption">
+          <div>
+            <div class="node-title">${s.name}</div>
+            <div class="node-num">PANTALLA ${s.n}</div>
+          </div>
+          <span class="role-tag">${labelRole[s.role]}</span>
+        </div>
+      </button>
+    </div>
+  `;
+}
+
+function renderTrack(trackId, ids, role) {
+  const track = document.getElementById(trackId);
+  const reference = role === 'listener' ? '← DESDE HOME / COMPARTIDAS' : role === 'artist' ? '← DESDE PERFIL / CUENTA' : '';
+  
+  track.innerHTML = (reference ? `
+    <div class="reference-node" style="--section-accent:var(${accent[role]})">${reference}</div>
+    <div class="connector" style="--section-accent:var(${accent[role]})">
+      <span class="spark"></span>
+      <span class="connector-label">Ingresar a flujo</span>
+    </div>
+  ` : '') + ids.map((id, index) => `
+    ${index ? `
+      <div class="connector" style="--section-accent:var(${accent[role]})">
+        <span class="spark"></span>
+        <span class="connector-label">${role === 'artist' && index === 3 ? 'Auditar lanzamiento' : 'Continuar paso'}</span>
+      </div>
+    ` : ''}
+    ${card(screens.find(s => s.id === id), index)}
+  `).join('');
+}
+
+// Initial Render
+renderTrack('sharedTrack', routes.shared, 'shared');
+renderTrack('listenerTrack', routes.listener, 'listener');
+renderTrack('artistTrack', routes.artist, 'artist');
+
+// Populate Progress HUD and Minimap
+const nodes = [...document.querySelectorAll('.phone-node')];
+const progress = document.getElementById('progressHud');
+const mini = document.getElementById('miniMap');
+const readout = document.getElementById('progressReadout');
+
+nodes.forEach((node, index) => {
+  node.style.setProperty('--delay', `${Math.min(index * 35, 480)}ms`);
+  progress.insertAdjacentHTML('beforeend', `<button aria-label="Ir a pantalla ${index + 1}" data-index="${index}">${String(index + 1).padStart(2, '0')}</button>`);
+  
+  const group = index < 10 ? 'shared' : index < 15 ? 'listener' : 'artist';
+  let set = mini.querySelector(`[data-mini-group="${group}"]`);
+  if (!set) {
+    set = document.createElement('div');
+    set.className = 'mini-group';
+    set.dataset.miniGroup = group;
+    set.style.setProperty('--dot', `var(${accent[group]})`);
+    mini.append(set);
+  }
+  set.insertAdjacentHTML('beforeend', `<button class="mini-dot" data-index="${index}" aria-label="Minimapa: pantalla ${index + 1}" style="--dot:var(${accent[group]})"></button>`);
+});
+
+// Smooth Scroll & Navigation Bar Handling
+const navButtons = [...document.querySelectorAll('.topnav button')];
+const sections = ['overview', 'shared', 'listener', 'artist'];
+let motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+navButtons.forEach(button => button.addEventListener('click', () => {
+  const target = document.getElementById(button.dataset.scroll);
+  target.scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto' });
+  target.classList.add('spotlight');
+  setTimeout(() => target.classList.remove('spotlight'), 1400);
+  navButtons.forEach(item => item.classList.toggle('active', item === button));
+}));
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navButtons.forEach(button => button.classList.toggle('active', button.dataset.scroll === entry.target.id));
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+sections.forEach(id => sectionObserver.observe(document.getElementById(id)));
+
+// Node Scroll Reveal Observer
+const reveal = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+nodes.forEach(node => reveal.observe(node));
+
+// Active Screen Position Observer
+const screenObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const index = nodes.indexOf(entry.target);
+      if (index < 0) return;
+      progress.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === index));
+      mini.querySelectorAll('.mini-dot').forEach((b, i) => b.classList.toggle('active', i === index));
+      readout.textContent = `PANTALLA ${String(index + 1).padStart(2, '0')} / 19`;
+      document.getElementById('presentLabel').textContent = `PANTALLA ${String(index + 1).padStart(2, '0')} / 19`;
+    }
+  });
+}, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+nodes.forEach(node => screenObserver.observe(node));
+
+// Minimap and Jump clicks
+document.addEventListener('click', event => {
+  const jump = event.target.closest('[data-index]');
+  if (jump) {
+    nodes[Number(jump.dataset.index)]?.scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'center', inline: 'center' });
+    return;
+  }
+  const nav = event.target.closest('[data-target]');
+  if (nav) openScreen(nav.dataset.target);
+});
+
+// Modal Logic
+const modal = document.getElementById('screenModal');
+const modalPreview = document.getElementById('modalPreview');
+let current = 0;
+let lastFocus = null;
+
+function openScreen(id) {
+  const screen = screens.find(item => item.id === id);
+  if (!screen) return;
+  current = screens.indexOf(screen);
+  lastFocus = document.activeElement;
+  
+  document.documentElement.style.setProperty('--accent', `var(${accent[screen.role]})`);
+  document.getElementById('modalTag').textContent = `PANTALLA ${screen.n} · ${labelRole[screen.role]}`;
+  document.getElementById('modalCount').textContent = `${screen.n} / 19 · ${screen.role === 'shared' ? 'COMPARTIDA' : screen.role === 'listener' ? 'USUARIO / OYENTE' : 'ARTISTA / CREADOR'}`;
+  document.getElementById('modalTitle').textContent = screen.name;
+  document.getElementById('modalPurpose').textContent = screen.purpose;
+  
+  document.getElementById('infoGrid').innerHTML = [
+    ['PROPÓSITO ARQUITECTÓNICO', screen.purpose],
+    ['ACCIÓN PRINCIPAL DEL USUARIO', screen.action],
+    ['PANTALLA DE ORIGEN', screen.from],
+    ['PANTALLA DE DESTINO', screen.to],
+    ['INTERACCIÓN Y EVENTO', screen.interaction]
+  ].map(([label, value]) => `
+    <div class="info-cell">
+      <small>${label}</small>
+      <strong>${value}</strong>
+    </div>
+  `).join('');
+
+  document.getElementById('flowStrip').innerHTML = `
+    <span>${screens.find(x => x.id === screen.flow[0])?.name || screen.flow[0]}</span>
+    <b>→</b>
+    <span style="color:var(--accent);font-weight:700">${screen.name}</span>
+    <b>→</b>
+    <span>${screens.find(x => x.id === screen.flow[2])?.name || screen.flow[2]}</span>
+  `;
+
+  document.getElementById('destinations').innerHTML = (links[id] || []).map(target => {
+    const dest = screens.find(x => x.id === target);
+    if (!dest) return '';
+    const back = dest.role === 'shared' && screen.role !== 'shared';
+    return `<button class="dest-link" data-target="${target}">${back ? '↶ Regresar a: ' : '→ Ir a: '}${dest.name}</button>`;
+  }).join('');
+
+  modalPreview.innerHTML = card(screen, current).replace('class="phone-node"', 'class="phone-node visible"');
+  document.getElementById('modalPosition').textContent = `${current + 1} / ${screens.length}`;
+  
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('modalClose').focus();
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  lastFocus?.focus();
+}
+
+function stepModal(delta) {
+  openScreen(screens[(current + delta + screens.length) % screens.length].id);
+}
+
+nodes.forEach(node => node.addEventListener('click', () => openScreen(node.dataset.screen)));
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('prevScreen').addEventListener('click', () => stepModal(-1));
+document.getElementById('nextScreen').addEventListener('click', () => stepModal(1));
+modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    if (modal.classList.contains('open')) closeModal();
+    else stopPresentation();
+  }
+  if (modal.classList.contains('open') && event.key === 'ArrowRight') stepModal(1);
+  if (modal.classList.contains('open') && event.key === 'ArrowLeft') stepModal(-1);
+});
+
+// Interactive Mode Toggle
+const toggle = document.getElementById('interactiveToggle');
+toggle.addEventListener('click', () => {
+  const enabled = toggle.getAttribute('aria-pressed') !== 'true';
+  toggle.setAttribute('aria-pressed', String(enabled));
+  document.body.classList.toggle('interactive-mode', enabled);
+});
+
+// Theme Toggle (Dark / Light)
+const themeToggle = document.getElementById('themeToggle');
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  try { localStorage.setItem('apple-theme', theme); } catch (_) {}
+}
+const savedTheme = localStorage.getItem('apple-theme') || 'dark';
+setTheme(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+  const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  setTheme(newTheme);
+});
+
+// Presentation Mode
+let presentationTimer = null;
+let presentationIndex = 0;
+
+function setPresentationView(active) {
+  document.querySelector('.topbar').style.opacity = active ? '.25' : '';
+  document.getElementById('progressHud').style.opacity = active ? '.2' : '';
+  document.querySelector('.minimap').style.display = active ? 'none' : '';
+  document.querySelector('.hero').style.opacity = active ? '.2' : '';
+}
+
+function presentAt(index) {
+  presentationIndex = (index + screens.length) % screens.length;
+  nodes[presentationIndex].scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'center', inline: 'center' });
+  openScreen(screens[presentationIndex].id);
+  document.getElementById('presentation').classList.add('active');
+  setPresentationView(true);
+}
+
+function stopPresentation() {
+  clearInterval(presentationTimer);
+  presentationTimer = null;
+  document.getElementById('presentation').classList.remove('active');
+  setPresentationView(false);
+  closeModal();
+}
+
+document.getElementById('presentStart').addEventListener('click', () => {
+  presentAt(0);
+  clearInterval(presentationTimer);
+  presentationTimer = setInterval(() => presentAt(presentationIndex + 1), 5200);
+  document.getElementById('presentPause').textContent = 'Ⅱ';
+});
+
+document.getElementById('presentPrev').addEventListener('click', () => presentAt(presentationIndex - 1));
+document.getElementById('presentNext').addEventListener('click', () => presentAt(presentationIndex + 1));
+document.getElementById('presentPause').addEventListener('click', event => {
+  if (presentationTimer) {
+    clearInterval(presentationTimer);
+    presentationTimer = null;
+    event.currentTarget.textContent = '▶';
+  } else {
+    presentationTimer = setInterval(() => presentAt(presentationIndex + 1), 5200);
+    event.currentTarget.textContent = 'Ⅱ';
+  }
+});
+document.getElementById('presentExit').addEventListener('click', stopPresentation);
+
+// Particle Canvas Animation
+const particleCanvas = document.getElementById('particles');
+const ctx = particleCanvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  const ratio = Math.min(devicePixelRatio || 1, 1.5);
+  particleCanvas.width = innerWidth * ratio;
+  particleCanvas.height = innerHeight * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  particles = Array.from({ length: Math.min(48, Math.floor(innerWidth / 26)) }, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    r: Math.random() * 1.5 + .3,
+    a: Math.random() * .28 + .05,
+    s: (Math.random() - .5) * .1
+  }));
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  for (const p of particles) {
+    ctx.fillStyle = isLight ? `rgba(250, 45, 72, ${p.a * 0.7})` : `rgba(252, 92, 125, ${p.a})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+    if (motionOK) {
+      p.y -= .08;
+      p.x += p.s;
+      if (p.y < 0) p.y = innerHeight;
+      if (p.x < 0) p.x = innerWidth;
+      if (p.x > innerWidth) p.x = 0;
+    }
+  }
+  if (motionOK) requestAnimationFrame(drawParticles);
+}
+resizeCanvas();
+drawParticles();
+addEventListener('resize', resizeCanvas);
+
+// ---------------------------------------------------------------------------------
+// ANIMACIONES OBLIGATORIAS DE LA PRÁCTICA 03:
+// 1. Parallax 360 Mouse Repel
+// 2. Slime / Jelly 3D al Scroll
+// 3. 3D Tilt Hover en Cards y Sketches
+// 4. Scroll Reveal en Academic Cards
+// ---------------------------------------------------------------------------------
+
+// 1. PARALLAX 360 EN FONDO Y NODOS
+(function initParallax() {
+  const body = document.body;
+  body.style.setProperty('background-size', '110% 110%', 'important');
+  body.style.setProperty('transition', 'background-position 0.15s ease-out', 'important');
+  
+  const maxDistance = 280;
+  const maxOffset = 22;
+
+  window.addEventListener('mousemove', e => {
+    const mouseX = (e.clientX / window.innerWidth) - 0.5;
+    const mouseY = (e.clientY / window.innerHeight) - 0.5;
+    const moveX = mouseX * -55;
+    const moveY = mouseY * -55;
+    
+    requestAnimationFrame(() => {
+      body.style.setProperty('background-position', `calc(50% + ${moveX}px) calc(50% + ${moveY}px)`, 'important');
+    });
+
+    // Repel en tarjetas académicas y nodos móviles
+    const targets = document.querySelectorAll('.academic-card, .phone-node');
+    targets.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const deltaX = centerX - e.clientX;
+      const deltaY = centerY - e.clientY;
+      const dist = Math.hypot(deltaX, deltaY);
+
+      if (dist < maxDistance && dist > 0) {
+        const force = (1 - dist / maxDistance) * maxOffset;
+        const tx = (deltaX / dist * force).toFixed(2);
+        const ty = (deltaY / dist * force).toFixed(2);
+        el.style.setProperty('translate', `${tx}px ${ty}px`);
+        if (!el.style.transition.includes('translate')) {
+          el.style.transition += ', translate 0.1s ease-out';
+        }
+      } else {
+        if (el.style.translate && el.style.translate !== '0px 0px') {
+          el.style.setProperty('translate', '0px 0px');
+        }
+      }
+    });
+  });
+})();
+
+// 2. SLIME / JELLY 3D BASADA EN LA VELOCIDAD DEL SCROLL
+(function initSlimeScroll() {
+  let lastScrollY = window.scrollY;
+  let velocity = 0;
+  let isScrolling = false;
+
+  window.addEventListener('scroll', () => {
+    velocity = window.scrollY - lastScrollY;
+    lastScrollY = window.scrollY;
+    if (!isScrolling) {
+      window.requestAnimationFrame(updateSlime);
+      isScrolling = true;
+    }
+  });
+
+  function updateSlime() {
+    const logo = document.getElementById('absolute-corner-apple');
+    const tracks = document.querySelectorAll('.track-shell, .academic-section');
+    
+    const maxV = 80;
+    const v = Math.max(-maxV, Math.min(maxV, velocity));
+    
+    const stretch = 1 + Math.abs(v) * 0.0035;
+    const squash = 1 - Math.abs(v) * 0.0018;
+    const skew = v * -0.12;
+
+    if (logo) {
+      logo.style.setProperty('transform', `perspective(500px) scale3d(${squash}, ${stretch}, 1) skewY(${skew}deg)`, 'important');
+      logo.style.setProperty('transition', 'transform 0.05s linear', 'important');
+    }
+
+    tracks.forEach(el => {
+      el.style.setProperty('transform-origin', 'center center', 'important');
+      el.style.setProperty('transform', `perspective(1400px) rotateX(${v * -0.07}deg) scale3d(${squash}, ${stretch}, 1) skewY(${skew * 0.2}deg)`, 'important');
+      el.style.setProperty('transition', 'transform 0.05s linear', 'important');
+    });
+
+    velocity *= 0.85;
+
+    if (Math.abs(velocity) > 0.5) {
+      window.requestAnimationFrame(updateSlime);
+    } else {
+      if (logo) {
+        logo.style.setProperty('transform', 'perspective(500px) scale3d(1, 1, 1) skewY(0deg)', 'important');
+        logo.style.setProperty('transition', 'transform 0.6s cubic-bezier(0.25, 1.5, 0.5, 1)', 'important');
+      }
+      tracks.forEach(el => {
+        el.style.setProperty('transform', 'perspective(1400px) rotateX(0deg) scale3d(1, 1, 1) skewY(0deg)', 'important');
+        el.style.setProperty('transition', 'transform 0.6s cubic-bezier(0.25, 1.5, 0.5, 1)', 'important');
+      });
+      isScrolling = false;
+    }
+  }
+})();
+
+// 3. 3D TILT HOVER EN CARDS ACADÉMICAS
+(function init3DTilt() {
+  const cards = document.querySelectorAll('.academic-card');
+  cards.forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -8;
+      const rotateY = ((x - centerX) / centerX) * 8;
+      el.style.transform = `translateY(-8px) perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      el.style.transition = 'transform 0.1s ease-out';
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = 'translateY(0) perspective(600px) rotateX(0deg) rotateY(0deg) scale(1)';
+      el.style.transition = 'transform 0.6s cubic-bezier(0.25, 1.5, 0.5, 1)';
+    });
+  });
+})();
+
+// 4. SCROLL REVEAL EN TARJETAS ACADÉMICAS
+(function initAcademicReveal() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.academic-card').forEach(card => observer.observe(card));
+})();
+</script>
+</body>
+</html>
