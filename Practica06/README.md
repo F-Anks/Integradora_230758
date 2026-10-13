@@ -1,25 +1,107 @@
-# Práctica 06: Diagrama de Secuencia de Pantallas (Sketches) de Aplicación Móvil con 2 Roles — Apple Music
+# 🎵 Práctica 06 — Diagrama de Secuencia de Pantallas · Apple Music
 
-**[Ver el diagrama de secuencia interactivo en vivo (GitHub Pages)](https://F-Anks.github.io/Integradora_230758/Practica06/apple-music-screen-sequence.html)**
+## 🚀 Descripción
 
----
+Esta práctica consiste en el diseño y modelado arquitectónico de un **Diagrama de Secuencia de Pantallas para una aplicación móvil**, utilizando como plataforma elegida **Apple Music**, dando continuidad directa al **Business Model Canvas de la Práctica 03**.
 
-## Descripción General
+El proyecto representa de manera interactiva el flujo de navegación de la aplicación mediante **sketches / wireframes**, diferenciando dos roles principales dentro del ecosistema:
 
-En esta práctica se diseñó e implementó la plataforma interactiva **Apple Music UX Architecture Studio**, la cual modela el **Diagrama de Secuencia de Pantallas (Sketches & Wireflows)** para la aplicación móvil de **Apple Music**, dando continuidad directa al **Business Model Canvas de la Práctica 03**.
+- 🎧 **Usuario / Oyente (Listener / Consumer):** Orientado al consumo de música en alta fidelidad (Hi-Res Lossless 24-bit/192kHz), sonido espacial inmersivo con Dolby Atmos, interacción karaoke con Apple Music Sing, reproducción infinita (Autoplay) y curaduría de playlists en iCloud.
+- 🎤 **Artista / Creador Musical (Apple Music for Artists):** Orientado a auditar la discografía y entrega de másters (*Apple Digital Masters*), monitorear métricas en tiempo real (+14.2M streams, +480k Shazams), analizar audiencia por ciudades del mundo e inclusión en playlists editoriales de Apple.
 
-A diferencia de diagramas estáticos tradicionales, esta solución presenta una arquitectura de estudio profesional con:
-1. **Simulador de Dispositivo iOS (iPhone 16 Pro):** Renderizado en tiempo real de pantallas con Dynamic Island, controles de navegación paso a paso y modal de inspección técnica profunda.
-2. **Estructura en 5 Fases Arquitectónicas de UX:** Agrupación lógica de las 19 pantallas por etapas del ciclo de vida del usuario.
-3. **2 Roles Clave de la Plataforma:**
-   - **Rol 1: Usuario / Oyente (Consumer Experience):** Consumo de audio sin pérdida (Hi-Res Lossless hasta 24-bit/192kHz), sonido espacial con Dolby Atmos, interacción karaoke con Apple Music Sing, reproducción infinita (Autoplay) y gestión de playlists en iCloud.
-   - **Rol 2: Artista / Creador Musical (Apple Music for Artists):** Auditoría de discografía y másters (*Apple Digital Masters*), panel de métricas en tiempo real (+14.2M streams, +480k Shazams), mapa de calor por ciudades geográficas y colocación en playlists editoriales globales.
-4. **Matriz de Conectividad y Trazabilidad al Canvas (Práctica 03):** Mapeo de cada pantalla con los bloques correspondientes del Business Model Canvas (Propuesta de Valor, Segmentos de Clientes, Canales, Socios Clave, etc.).
-5. **Animaciones Suaves y Confortables:** Se atenuó la intensidad de las animaciones interactivas (*Parallax 360, Slime 3D al scroll y 3D Tilt hover*) en más de un 30% respecto a la versión anterior para garantizar una navegación ergonómica y libre de fatiga visual.
+El diagrama cuenta con **19 pantallas únicas**, organizadas en 10 pantallas compartidas y recorridos especializados para cada rol.
 
 ---
 
-## Arquitectura de Flujo y Secuencia (19 Pantallas en 5 Fases)
+## 🍎 Apple Music UX Architecture Studio
+
+La propuesta visual e interactiva utiliza el concepto **"Apple Music UX Architecture Studio"**, integrando:
+
+- 📱 **Simulador de Dispositivo iOS (iPhone 16 Pro):** Un visor central con Dynamic Island que permite previsualizar e interactuar pantalla por pantalla con controles de paso a paso.
+- ▦ **Estructura en 5 Fases Arquitectónicas de UX:** Agrupación visual en bloques bento temáticos que representan el ciclo de vida de la experiencia de usuario.
+- 🔀 **Punto de Bifurcación:** Transición clara desde el Home y la Cuenta Apple hacia los roles especializados.
+- 📋 **Matriz de Arquitectura y Trazabilidad al Canvas:** Cada pantalla está vinculada a los bloques clave del modelo Canvas desarrollado en la Práctica 03.
+
+---
+
+## 📱 Estructura del Diagrama (19 Pantallas)
+
+### 01 · Pantallas Compartidas (Recorrido Base)
+Estas 10 pantallas forman parte del recorrido común del ecosistema antes de dividirse en los roles:
+
+1. **Splash & Dynamic Island:** Inicialización del entorno iOS, renderizado de la Dynamic Island y comprobación de sesión.
+2. **Acceso con Apple ID:** Autenticación biométrica nativa mediante Face ID / Touch ID o contraseña de la cuenta de Apple.
+3. **Planes de Suscripción:** Presentación de modalidades (Individual, Familiar, Estudiante) con Lossless y Dolby Atmos incluidos sin costo adicional.
+4. **Preferencias & Géneros:** Calibración algorítmica y de curaduría humana según esferas interactivas de afinidad musical.
+5. **Home — Escuchar Ahora:** Hub principal con Top Picks, Heavy Rotation, estaciones de radio exclusivas (Apple Music 1) y mini reproductor flotante.
+6. **Buscador & Categorías:** Motor de búsqueda predictivo universal con soporte de localización por fragmento de letra y Siri.
+7. **Resultados Predictivos:** Clasificación por Canciones principales, Artistas verificados, Álbumes con Spatial Audio y Playlists.
+8. **Cuenta Apple & Perfil:** Perfil social de usuario, gestión de iCloud y acceso de bifurcación directa hacia Apple Music for Artists.
+9. **Biblioteca Central:** Colección organizada por Playlists, Álbumes, Artistas y música descargada para escucha offline con chip Lossless.
+10. **Now Playing (Spatial Audio):** Reproductor inmersivo con arte a pantalla completa, scrubber táctil, AirPlay 2 y selector de letras dinámicas.
+
+### 02 · Usuario / Oyente (Flujo de Consumo & Karaoke)
+Flujo especializado en la experiencia sonora de alta fidelidad:
+
+11. **Detalle de Álbum / Playlist:** Cabecera animada en alta resolución, botón de reproducción aleatoria y certificación Apple Digital Master.
+12. **Crear Nueva Playlist:** Diseñador de listas con portadas animadas prediseñadas, metadatos y sincronización en iCloud.
+13. **Letras & Apple Music Sing:** Visualizador karaoke en tiempo real sincronizado sílaba a sílaba con control fader de volumen vocal del artista original.
+14. **Cola Up Next & Autoplay:** Administración táctil reordenable drag-and-drop y modo de reproducción infinita inteligente.
+15. **Ajustes Hi-Res Lossless:** Panel de configuración audiófila: códec ALAC hasta 24-bit/192kHz, Wi-Fi streaming y Dolby Atmos.
+
+### 03 · Artista / Creador Musical (Apple Music for Artists)
+Flujo profesional orientado a la administración del perfil artístico, lanzamientos y métricas:
+
+16. **Perfil Público de Artista:** Presencia oficial con banner 4K verificado, conteo de oyentes mensuales y enlace a la administración de creador.
+17. **Panel Apple Music for Artists:** Dashboard analítico en tiempo real (+14.2M reproducciones, +480k Shazams, oyentes diarios e hitos alcanzados).
+18. **Lugares & Playlists Globales:** Mapa de calor con las ciudades y países con mayor densidad de escuchas e inclusión en playlists editoriales.
+19. **Catálogo & Lanzamientos:** Auditoría discográfica: estado de sencillos, fechas de prelanzamiento y certificación Apple Digital Masters.
+
+> **Nota:** Las funciones del rol Artista/Creador se modelan basándose en la aplicación oficial y API de **Apple Music for Artists**.
+
+---
+
+## ✨ Características
+
+La solución fue desarrollada como una experiencia web interactiva de grado profesional e incluye:
+
+- 🎨 **Estética Liquid Glass de Apple:** Gradientes vibrantes rojo, rosa y púrpura (`#FA2D48`, `#FC5C7D`, `#AF52DE`) con `backdrop-filter: blur(30px)`.
+- 🍎 **Logotipo Adaptativo de Apple:** SVG oficial de la manzana en la esquina superior izquierda con adaptación automática (blanco en modo oscuro y Space Gray en modo claro).
+- 🔤 **Tipografía Oficial de Apple:** Integración de **SF Pro Display** (vía CDN oficial de Apple Webfonts) y **SF Mono** en cada texto del proyecto.
+- 📱 **Simulador Virtual iPhone 16 Pro:** Dispositivo interactivo en el centro de mando con navegación paso a paso (`[ ← Ant ]`, `[ Sig → ]`, `[ Auto-play ]`).
+- ▦ **Navegación Segmentada (iOS Segmented Control):** Pestañas dinámicas para alternar entre Simulador, Fases UX, Matriz de Arquitectura y Ficha Académica.
+- 🌊 **Animaciones Suaves y Confortables:** Parallax 360 y Slime/Jelly 3D al scroll calibrados con atenuación del 30-40% para una lectura ergonómica y libre de mareo.
+- 🔍 **Modal Inspector de Pantalla:** Ficha técnica profunda con propósito, disparador, origen, destino, bloque Canvas y atajos de teclado (flechas y escape).
+- 🌓 **Soporte Dual de Tema (Claro / Oscuro):** Cambio instantáneo con persistencia en `localStorage` y fondos `bg_dark.jpg` / `bg_light.jpg`.
+- 📱 **Diseño 100% Responsivo:** Adaptación fluida para smartphones, tablets y monitores de escritorio.
+- ♿ **Accesibilidad y Respeto a Preferencias:** Detección de `prefers-reduced-motion` para usuarios sensibles al movimiento.
+
+---
+
+## 🎯 Flujo General y Diagrama de Secuencia
+
+```text
+                           APPLE MUSIC
+                                │
+                    PANTALLAS COMPARTIDAS
+                    (01 Splash → 04 Prefs)
+                                │
+                       05 ESCUCHAR AHORA
+                                │
+                  ┌─────────────┴─────────────┐
+                  ↓                           ↓
+          USUARIO / OYENTE            ARTISTA / CREADOR
+                  │                           │
+          09 Biblioteca               08 Cuenta Apple
+                  │                           │
+          10 Now Playing              16 Perfil Artista
+                  │                           │
+          11 Álbum → 12 Playlist      17 Panel de Métricas
+          13 Sing  → 14 Cola Up Next  18 Lugares Globales
+          15 Ajustes Hi-Res Lossless  19 Catálogo & Lanzamientos
+```
+
+### Diagrama Arquitectónico Detallado (Mermaid)
 
 ```mermaid
 flowchart TD
@@ -66,7 +148,7 @@ flowchart TD
 
 ---
 
-## Matriz de Arquitectura y Trazabilidad al Canvas (Práctica 03)
+## 📊 Matriz de Arquitectura y Trazabilidad al Canvas (Práctica 03)
 
 | ID | Pantalla | Rol | Fase Arquitectónica | Acción / Disparador del Usuario | Enlace al Canvas (Práctica 03) |
 |:---:|:---|:---:|:---|:---|:---|
@@ -92,22 +174,22 @@ flowchart TD
 
 ---
 
-## Mejoras de Diseño y Ergonomía Visual
+## 🖥️ Tecnologías Utilizadas
 
-1. **Atenuación del Movimiento en un 30% - 40%:**
-   - **Parallax 360 Mouse Repel:** El desplazamiento máximo (`maxOffset`) se redujo de `22px` a `10px`, y el movimiento del fondo se redujo a la mitad, eliminando cualquier sensación de mareo.
-   - **Slime / Jelly 3D al Scroll:** Se redujo el factor elástico de estiramiento e inclinación en un 40% (`stretch` a `1 + |v| * 0.0016`, `skew` a `v * -0.05`), manteniendo el rebote elástico suave sin deformaciones excesivas.
-   - **3D Tilt Hover:** La inclinación máxima en las tarjetas se redujo de `8°` a `4°`.
-2. **Nueva Estructura de Estudio:**
-   - Se eliminaron las pistas horizontales genéricas y se sustituyeron por un **Panel Central de Control** con simulador virtual de iPhone 16 Pro y bloques bento temáticos por fases.
-   - **Navegación Segmentada (iOS Segmented Control):** Barra superior con tabs dinámicos para alternar entre Simulador, Fases UX, Matriz de Arquitectura y Ficha Académica.
-3. **Consistencia de Identidad:**
-   - Integración nativa del logotipo oficial de Apple adaptable en la esquina superior izquierda.
-   - Modo oscuro y modo claro con persistencia en `localStorage`.
+| Tecnología | Uso en el Proyecto |
+|---|---|
+| ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) | Estructura semántica, accesibilidad y contenedores de las 19 pantallas móviles. |
+| ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) | Diseño visual Apple Liquid Glass, glassmorphism y estilización de sketches de smartphones. |
+| ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black) | Lógica interactiva del simulador iPhone 16 Pro, renderizado dinámico de fases y modales. |
+| ![Apple Typography](https://img.shields.io/badge/SF_Pro_Display-000000?style=for-the-badge&logo=apple&logoColor=white) | Tipografía oficial de Apple integrada en cada texto del proyecto vía CDN webfont. |
+| ![Canvas API](https://img.shields.io/badge/Canvas_API-000000?style=for-the-badge&logo=html5&logoColor=white) | Fondo interactivo de partículas luminosas con degradados ambientales de Apple Music. |
+| ![CSS Animations](https://img.shields.io/badge/CSS_Animations-1572B6?style=for-the-badge&logo=css3&logoColor=white) | Efectos elásticos de Slime 3D al scroll, Parallax 360 y micro-interacciones suaves. |
+| ![CSS Grid & Flexbox](https://img.shields.io/badge/CSS_Grid_%26_Flexbox-1572B6?style=for-the-badge&logo=css3&logoColor=white) | Arquitectura bento-grid modular por fases y distribución responsive. |
+| ![JSON](https://img.shields.io/badge/JSON_Schema-000000?style=for-the-badge&logo=json&logoColor=white) | Especificación de esquema de arquitectura para modelado en Archify. |
 
 ---
 
-## Evidencias Visuales del Sistema
+## 📸 Evidencias Visuales del Sistema
 
 ### Modo Oscuro — Apple Music Studio & Simulador iPhone 16 Pro
 <img src="./images/dark_mode_hero.png" width="800">
@@ -125,22 +207,55 @@ flowchart TD
 
 ---
 
-## Archivos Entregables
+## 🌐 GitHub Pages
 
-| Archivo | Descripción |
-|---|---|
-| [`apple-music-screen-sequence.html`](./apple-music-screen-sequence.html) | Aplicación web interactiva con el simulador iPhone 16 Pro, bloques de fases UX, matriz y animaciones ergonómicas. |
-| [`apple-music-screen-sequence.json`](./apple-music-screen-sequence.json) | Esquema técnico estructurado para modelado de arquitectura de software en Archify. |
-| `bg_dark.jpg` / `bg_light.jpg` | Fondos de cristal líquido de Apple Music para modo oscuro y claro. |
-| `images/` | Evidencias visuales y capturas del funcionamiento de la plataforma. |
-| [`README.md`](./README.md) | Documentación técnica y académica completa de la práctica. |
+### Ver el diagrama interactivo en vivo:
+
+👉 **[🚀 Abrir Apple Music UX Architecture Studio](https://F-Anks.github.io/Integradora_230758/Practica06/apple-music-screen-sequence.html)**
+
+El enlace permite visualizar directamente la plataforma interactiva publicada mediante GitHub Pages con soporte para cambio de tema (claro/oscuro), simulador y navegación por fases.
 
 ---
 
-## Datos Académicos
+## 📂 Estructura del Directorio
 
+```text
+Practica06/
+├── apple-music-screen-sequence.html    # Aplicación web interactiva principal con simulador y fases
+├── apple-music-screen-sequence.json    # Esquema técnico de arquitectura para Archify
+├── bg_dark.jpg                         # Fondo de cristal líquido en modo oscuro
+├── bg_light.jpg                        # Fondo de cristal líquido en modo claro
+├── images/                             # Capturas de evidencia en alta resolución
+│   ├── dark_mode_hero.png
+│   ├── simulator_screen_detail.png
+│   ├── phase_blocks.png
+│   ├── matrix_academic.png
+│   ├── academic_cards.png
+│   └── light_mode_hero.png
+└── README.md                           # Documentación técnica completa
+```
+
+---
+
+## 🎓 Datos de la Práctica
+
+- **Práctica:** Práctica 06 — Diagrama de Secuencia de Pantallas (Sketches)
+- **Plataforma Elegida:** Apple Music (iOS & Apple Music for Artists)
+- **Modalidad:** Individual
+- **Roles Modelados:** 2 (Usuario / Oyente y Artista / Creador Musical)
+- **Pantallas Totales:** 19 bocetos interactivos
+- **Tipo de Sistema:** Aplicación móvil multiplataforma
+- **Representación:** Sketches / Wireframes interactivos en simulador virtual
 - **Programa Educativo:** Ingeniería en Desarrollo y Gestión de Software
 - **Docente:** M.T.I Marco A. Ramirez Hernández
 - **Periodo:** Septiembre - Diciembre 2026
 - **Alumno:** Francisco García García
 - **Matrícula:** 230758
+
+---
+
+## 👨‍💻 Proyecto
+
+**Apple Music UX Architecture Studio — Diagrama de Secuencia de Pantallas**
+
+Una representación arquitectónica e interactiva del flujo de experiencia de usuario de Apple Music, mostrando el recorrido base compartido y los ramales especializados para el Usuario/Oyente y el Artista/Creador a través de Apple Music for Artists.
