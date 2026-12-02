@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "2.º Congreso Internacional NEXT UTXJ 2026",
+    "subtitle": "Bitácora NEXT UTXJ 2026 · 25 eventos (23–27 nov) · Francisco García García (10.º A · 230758)",
+    "quality_profile": "standard",
+    "animation": "trace",
+    "viewBox": [1340, 868],
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": { "label": "Conferencia Virtual" },
+        "backend": { "label": "Conferencia Presencial" },
+        "database": { "label": "Talleres Inscritos (2)" },
+        "cloud": { "label": "Conferencia Magistral" },
+        "messagebus": { "label": "Evento Cancelado" },
+        "security": { "label": "Evidencias y Notas" },
+        "external": { "label": "Meta y Síntesis" }
+      }
+    },
+    "views": [
+      {
+        "id": "dia_1_lunes",
+        "label": "Día 1 · Lunes 23 (8)",
+        "focus": ["l01", "l02", "l03", "l04", "l05", "l06", "l07", "l08", "evidencias"],
+        "note": "Ocho conferencias virtuales documentadas con apuntes reales, reflexiones y capturas."
+      },
+      {
+        "id": "dia_2_martes",
+        "label": "Día 2 · Martes 24 (1)",
+        "focus": ["l08", "m24_01", "x25_01"],
+        "note": "Conferencia magistral presencial en Cancha techada de la UTXJ."
+      },
+      {
+        "id": "dia_3_miercoles",
+        "label": "Día 3 · Miércoles 25 (6)",
+        "focus": ["x25_01", "x25_02", "x25_03", "x25_04", "x25_05", "x25_06"],
+        "note": "Seis conferencias presenciales en el Centro Cultural Xicotepec enfocadas en IA, seguridad y salud."
+      },
+      {
+        "id": "dia_4_jueves",
+        "label": "Día 4 · Jueves 26 (2)",
+        "focus": ["j26_01", "j26_02"],
+        "note": "Dos talleres inscritos: El Impulso Inteligente (10:00) y Houston, tenemos un bug (14:00)."
+      },
+      {
+        "id": "dia_5_viernes",
+        "label": "Día 5 · Viernes 27 (8)",
+        "focus": ["v27_01", "v27_02", "v27_03", "v27_04", "v27_05", "v27_06", "v27_07", "v27_08", "meta_personal"],
+        "note": "Ocho magistrales de cierre (Rafa Carbajal cancelado por ausencia) y meta personal post-congreso."
+      }
+    ]
+  },
+  "components": [
+    { "id": "l01", "type": "frontend", "label": "PLN en Español", "sublabel": "09:00–10:00 · Virtual", "tag": "Dr. V. G. Morales Trujillo", "pos": [34, 68], "size": [216, 64] },
+    { "id": "l02", "type": "frontend", "label": "IA Responsable e Inclusiva", "sublabel": "10:00–11:00 · Virtual", "tag": "Dra. Yenny Villuendas-Rey", "pos": [34, 158], "size": [216, 64] },
+    { "id": "l03", "type": "frontend", "label": "IA, LLMs y Agentes", "sublabel": "11:00–12:00 · Virtual", "tag": "Mtra. Erika Vilches", "pos": [34, 248], "size": [216, 64] },
+    { "id": "l04", "type": "frontend", "label": "Hackeando Mentes", "sublabel": "13:00–14:00 · Virtual", "tag": "MGTI Ricardo L. Ignacio", "pos": [34, 338], "size": [216, 64] },
+    { "id": "l05", "type": "frontend", "label": "AMA Ex-Googler", "sublabel": "14:00–15:00 · Virtual", "tag": "Dr. Héctor Pérez Urbina", "pos": [34, 428], "size": [216, 64] },
+    { "id": "l06", "type": "frontend", "label": "IA en Entornos Reales", "sublabel": "15:00–16:00 · Virtual", "tag": "I.S.C. Irving J. Ramírez", "pos": [34, 518], "size": [216, 64] },
+    { "id": "l07", "type": "frontend", "label": "Robótica Móvil Multimodal", "sublabel": "16:00–17:00 · Virtual", "tag": "Mtro. Alexander Agudelo", "pos": [34, 608], "size": [216, 64] },
+    { "id": "l08", "type": "frontend", "label": "Análisis Estratégico de Datos", "sublabel": "17:00–18:00 · Virtual", "tag": "Dra. Lesly K. Herrera", "pos": [34, 698], "size": [216, 64] },
+
+    { "id": "m24_01", "type": "cloud", "label": "Qué nadie robe tu sonrisa", "sublabel": "09:00–10:30 · Cancha UTXJ", "tag": "Francisco Xavier Callejas", "pos": [294, 68], "size": [216, 64] },
+
+    { "id": "x25_01", "type": "backend", "label": "Marcha Humana IA y VR", "sublabel": "09:00–09:50 · C. Cultural", "tag": "Dr. Juan C. González", "pos": [554, 68], "size": [216, 64] },
+    { "id": "x25_02", "type": "backend", "label": "Estado Actual de la IA", "sublabel": "09:50–10:40 · C. Cultural", "tag": "Dr. Felix A. Castro", "pos": [554, 158], "size": [216, 64] },
+    { "id": "x25_03", "type": "backend", "label": "Seguridad Informática e IA", "sublabel": "10:40–11:30 · C. Cultural", "tag": "Ing. Sergio Cruz Molina", "pos": [554, 248], "size": [216, 64] },
+    { "id": "x25_04", "type": "backend", "label": "Machine Learning en Salud", "sublabel": "12:00–12:50 · C. Cultural", "tag": "Dra. Abril V. Uriarte", "pos": [554, 338], "size": [216, 64] },
+    { "id": "x25_05", "type": "backend", "label": "Diagnóstico Médico IA", "sublabel": "12:50–13:40 · C. Cultural", "tag": "Dr. Antonio Alarcón", "pos": [554, 428], "size": [216, 64] },
+    { "id": "x25_06", "type": "backend", "label": "IA en Apnea Obstructiva", "sublabel": "13:40–14:30 · C. Cultural", "tag": "Dr. Elías J. Ventura", "pos": [554, 518], "size": [216, 64] },
+
+    { "id": "j26_01", "type": "database", "label": "El Impulso Inteligente", "sublabel": "10:00–13:00 · Lab. 6 TI", "tag": "Taller 1 · Ing. F. Aguilar", "pos": [814, 68], "size": [216, 64] },
+    { "id": "j26_02", "type": "database", "label": "Houston, tenemos un bug", "sublabel": "14:00–18:00 · Lab. 1 TI", "tag": "Taller 2 · Ing. R. Nochebuena", "pos": [814, 158], "size": [216, 64] },
+
+    { "id": "v27_01", "type": "messagebus", "label": "Algo estás haciendo mal", "sublabel": "09:00–10:30 · CANCELADO", "tag": "Dr. Rafa Carbajal (No asistió)", "pos": [1074, 68], "size": [216, 64] },
+    { "id": "v27_02", "type": "cloud", "label": "Magistral Duilio Carrillo", "sublabel": "10:30–11:00 · Cancha UTXJ", "tag": "Duilio Jared Carrillo G.", "pos": [1074, 158], "size": [216, 64] },
+    { "id": "v27_03", "type": "cloud", "label": "IA- ¿tú sabes ?", "sublabel": "11:00–11:30 · Cancha UTXJ", "tag": "L.S.C.A. Raúl E. Argote", "pos": [1074, 248], "size": [216, 64] },
+    { "id": "v27_04", "type": "cloud", "label": "Copilotos en el Aula", "sublabel": "11:30–12:00 · Cancha UTXJ", "tag": "Ing. Fernando A. Aguilar", "pos": [1074, 338], "size": [216, 64] },
+    { "id": "v27_05", "type": "cloud", "label": "¿De qué escuela vienes?", "sublabel": "12:45–13:30 · Cancha UTXJ", "tag": "I.T.I.C. Rodolfo J. Cuevas", "pos": [1074, 428], "size": [216, 64] },
+    { "id": "v27_06", "type": "cloud", "label": "Del Código al Dato", "sublabel": "13:30–14:15 · Cancha UTXJ", "tag": "Ing. Uriel Arturo Leal R.", "pos": [1074, 518], "size": [216, 64] },
+    { "id": "v27_07", "type": "cloud", "label": "Más Allá del Producto", "sublabel": "14:15–15:00 · Cancha UTXJ", "tag": "I.T.I.C. Edith Calva P.", "pos": [1074, 608], "size": [216, 64] },
+    { "id": "v27_08", "type": "cloud", "label": "Ecosistemas Digitales", "sublabel": "15:00–15:45 · Cancha UTXJ", "tag": "M.B.A. Perla Salcedo S.", "pos": [1074, 698], "size": [216, 64] },
+
+    { "id": "evidencias", "type": "security", "label": "Evidencias, Fotos y Notas", "sublabel": "35 fotos (Lun–Vie)", "tag": "Boleto ID 1B81296D", "pos": [554, 698], "size": [216, 64] },
+    { "id": "meta_personal", "type": "external", "label": "Conclusiones y Meta 2026", "sublabel": "Avance real día por día", "tag": "IDGS 10.º A · 230758", "pos": [814, 698], "size": [216, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Lunes 23 · Virtual (8)", "wraps": ["l01", "l02", "l03", "l04", "l05", "l06", "l07", "l08"], "pad": 18 },
+    { "kind": "region", "label": "Martes 24 · UTXJ (1)", "wraps": ["m24_01"], "pad": 18 },
+    { "kind": "region", "label": "Miércoles 25 · Cultural (6)", "wraps": ["x25_01", "x25_02", "x25_03", "x25_04", "x25_05", "x25_06"], "pad": 18 },
+    { "kind": "region", "label": "Jueves 26 · Talleres TI (2)", "wraps": ["j26_01", "j26_02"], "pad": 18 },
+    { "kind": "region", "label": "Viernes 27 · Clausura (8 · 1 Canc.)", "wraps": ["v27_01", "v27_02", "v27_03", "v27_04", "v27_05", "v27_06", "v27_07", "v27_08"], "pad": 18 },
+    { "kind": "security-group", "label": "Bitácora y Proyección", "wraps": ["evidencias", "meta_personal"], "pad": 18 }
+  ],
+  "connections": [
+    { "id": "l01-l02", "from": "l01", "to": "l02" },
+    { "id": "l02-l03", "from": "l02", "to": "l03" },
+    { "id": "l03-l04", "from": "l03", "to": "l04" },
+    { "id": "l04-l05", "from": "l04", "to": "l05" },
+    { "id": "l05-l06", "from": "l05", "to": "l06" },
+    { "id": "l06-l07", "from": "l06", "to": "l07" },
+    { "id": "l07-l08", "from": "l07", "to": "l08" },
+    { "id": "l08-m24_01", "from": "l08", "to": "m24_01", "via": [[272, 730], [272, 100]] },
+    { "id": "m24_01-x25_01", "from": "m24_01", "to": "x25_01" },
+    { "id": "x25_01-x25_02", "from": "x25_01", "to": "x25_02" },
+    { "id": "x25_02-x25_03", "from": "x25_02", "to": "x25_03" },
+    { "id": "x25_03-x25_04", "from": "x25_03", "to": "x25_04" },
+    { "id": "x25_04-x25_05", "from": "x25_04", "to": "x25_05" },
+    { "id": "x25_05-x25_06", "from": "x25_05", "to": "x25_06" },
+    { "id": "x25_06-j26_01", "from": "x25_06", "to": "j26_01", "via": [[792, 550], [792, 100]] },
+    { "id": "j26_01-j26_02", "from": "j26_01", "to": "j26_02" },
+    { "id": "j26_02-v27_01", "from": "j26_02", "to": "v27_01", "variant": "dashed", "via": [[1052, 190], [1052, 100]] },
+    { "id": "v27_01-v27_02", "from": "v27_01", "to": "v27_02", "variant": "dashed" },
+    { "id": "v27_02-v27_03", "from": "v27_02", "to": "v27_03" },
+    { "id": "v27_03-v27_04", "from": "v27_03", "to": "v27_04" },
+    { "id": "v27_04-v27_05", "from": "v27_04", "to": "v27_05" },
+    { "id": "v27_05-v27_06", "from": "v27_05", "to": "v27_06" },
+    { "id": "v27_06-v27_07", "from": "v27_06", "to": "v27_07" },
+    { "id": "v27_07-v27_08", "from": "v27_07", "to": "v27_08" },
+    { "id": "l08-evidencias", "from": "l08", "to": "evidencias", "fromSide": "bottom", "toSide": "bottom", "variant": "security", "via": [[142, 796], [662, 796]] },
+    { "id": "v27_08-meta", "from": "v27_08", "to": "meta_personal", "fromSide": "left", "toSide": "right" },
+    { "id": "evidencias-meta", "from": "evidencias", "to": "meta_personal" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Programa Oficial (25 Eventos)",
+      "items": [
+        "Lunes: 8 conferencias virtuales · Martes: 1 magistral · Miércoles: 6 presenciales.",
+        "Jueves: 2 talleres inscritos (El Impulso Inteligente y Houston, tenemos un bug).",
+        "Viernes: 8 magistrales (1.ª con Dr. Rafa Carbajal marcada como cancelada)."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Evidencias Fotográficas (35) y Notas",
+      "items": [
+        "35 capturas reales en source/ (14 Lun, 1 Mar, 7 Mié, 10 Jue, 3 Vie).",
+        "Todas las jornadas documentadas con notas breves en lenguaje claro."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Conclusiones, Puntos de Interés y Meta Personal",
+      "items": [
+        "Reflexiones breves para los 5 días (24 sesiones realizadas + 1 cancelada)."
+      ]
+    }
+  ]
+}
